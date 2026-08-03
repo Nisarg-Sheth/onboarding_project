@@ -30,7 +30,7 @@ git push origin feature/your-task-name
 ```
 
 ### 4. Review and Merge
-*Request a code review from at least one team member.
-*Address any feedback or requested changes.
-*Once approved and all automated checks pass, merge the PR into main.
-*Delete your feature branch after merging to keep the repository clean.
+* Request a code review from at least one team member.
+* Address any feedback or requested changes.
+* Once approved and all automated checks pass, merge the PR into main.
+* Delete your feature branch after merging to keep the repository clean.
