@@ -1,0 +1,286 @@
+<script setup>
+import { ref, onMounted } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
+import { getDirections, getRouteSensors } from '../services/api'
+
+const router = useRouter()
+const route = useRoute()
+
+const routes = ref([])
+const loading = ref(true)
+const error = ref('')
+
+onMounted(async () => {
+  const { slng, slat, elng, elat } = route.query
+  if (!slng || !slat || !elng || !elat) {
+    error.value = "Missing coordinates. Please return to start.";
+    loading.value = false;
+    return;
+  }
+
+  try {
+    const start = [parseFloat(slng), parseFloat(slat)]
+    const end = [parseFloat(elng), parseFloat(elat)]
+    
+    // Fetch 5 routes from Mapbox
+    const fetchedRoutes = await getDirections(start, end)
+    
+    // Fetch crowd data from Python backend for each route
+    const crowdPromises = fetchedRoutes.map(async (r) => {
+      const sensors = await getRouteSensors(r.geometry.coordinates);
+      let avgCrowd = 0;
+      if (sensors && sensors.length > 0) {
+        const total = sensors.reduce((acc, s) => acc + (s.extrapolated_count || 0), 0);
+        avgCrowd = total / sensors.length;
+      }
+      return { ...r, avgCrowd, sensorCount: sensors.length };
+    });
+    
+    routes.value = await Promise.all(crowdPromises);
+  } catch (err) {
+    console.error(err)
+    error.value = "Failed to fetch routes. Please check API key and connection."
+  } finally {
+    loading.value = false
+  }
+})
+
+const selectRoute = (selectedRouteIndex) => {
+  router.push({
+    name: 'map',
+    query: {
+      ...route.query,
+      routeIndex: selectedRouteIndex
+    }
+  })
+}
+
+const formatDuration = (seconds) => {
+  const min = Math.round(seconds / 60)
+  return `${min} min`
+}
+
+const formatDistance = (meters) => {
+  return `${(meters / 1000).toFixed(2)} km`
+}
+
+const getCrowdStatus = (avgCrowd) => {
+  if (avgCrowd < 5) return { text: 'Low', label: 'Quiet', class: 'pill-green', color: 'var(--status-low)' };
+  if (avgCrowd < 20) return { text: 'Medium', label: 'Balanced', class: 'pill-yellow', color: 'var(--status-med)' };
+  return { text: 'High', label: 'Fastest', class: 'pill-red', color: 'var(--status-high)' };
+}
+</script>
+
+<template>
+  <main class="screen-content">
+
+    <section class="main-content">
+      <button class="btn-text-back" @click="router.push('/')">← Back</button>
+
+      <header class="header-text">
+        <span class="text-caption">ROUTE OPTIONS</span>
+        <h2>{{ routes.length }} routes found</h2>
+        <p class="subtitle">Ranked by sensory load, not speed.</p>
+      </header>
+
+      <div v-if="loading" class="loader-container">
+        <div class="spinner"></div>
+        <p>Analyzing optimal paths...</p>
+      </div>
+
+      <div v-else-if="error" class="error-msg">
+        {{ error }}
+      </div>
+
+      <div v-else class="routes-list">
+        <article 
+          v-for="(r, index) in routes" 
+          :key="index"
+          class="route-card"
+          @click="selectRoute(index)"
+        >
+          <header class="route-header">
+            <h3>Route {{ String.fromCharCode(65 + index) }} &middot; {{ getCrowdStatus(r.avgCrowd).label }}</h3>
+            <div class="route-header-right">
+              <span :class="['status-pill', getCrowdStatus(r.avgCrowd).class]"></span>
+              <span class="arrow">›</span>
+            </div>
+          </header>
+          
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" :style="{ width: Math.min(100, r.avgCrowd * 2) + '%', backgroundColor: getCrowdStatus(r.avgCrowd).color }"></div>
+          </div>
+
+          <div class="sensory-load-text" :style="{ color: getCrowdStatus(r.avgCrowd).color }">
+            <strong>Sensory load {{ Math.round(r.avgCrowd * 2) }}/100</strong>
+            <span v-if="index === 0" class="recommended-text">Recommended</span>
+          </div>
+
+          <footer class="route-details">
+            <p><strong>{{ formatDuration(r.duration) }}</strong> &middot; {{ formatDistance(r.distance) }}</p>
+            <p class="text-muted small-text">Via {{ r.legs[0].summary || 'Melbourne CBD' }}</p>
+          </footer>
+        </article>
+      </div>
+    </section>
+  </main>
+</template>
+
+<style scoped>
+
+.main-content {
+  padding-top: 1rem;
+  flex: 1;
+}
+
+.btn-text-back {
+  background: none;
+  border: none;
+  color: var(--text-color);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0;
+  margin-bottom: 2rem;
+  cursor: pointer;
+}
+
+.header-text {
+  margin-bottom: 2rem;
+}
+
+h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin: 0.25rem 0;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.routes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.route-card {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.route-card:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.route-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.route-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--text-color);
+  font-weight: 700;
+}
+
+.route-header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.status-pill {
+  width: 32px;
+  height: 16px;
+  border-radius: 8px;
+}
+
+.pill-green { background: var(--status-low); }
+.pill-yellow { background: var(--status-med); }
+.pill-red { background: var(--status-high); }
+
+.arrow {
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  font-weight: 300;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  border-radius: 3px;
+}
+
+.sensory-load-text {
+  font-size: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.recommended-text {
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.route-details p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-color);
+}
+
+.small-text {
+  font-size: 0.85rem !important;
+  margin-top: 0.25rem !important;
+}
+
+.loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 30vh;
+}
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.error-msg {
+  color: var(--danger-color);
+  background: rgba(239, 68, 68, 0.1);
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--danger-color);
+  text-align: center;
+}
+</style>

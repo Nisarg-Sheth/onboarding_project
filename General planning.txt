@@ -1,0 +1,57 @@
+Documenting some initial thoughts and analysis - this 
+
+The design flow is as follows, 
+
+We need to have a UI hosted online, as a team we agreed on AWS as our hosting platform. 
+
+Our backend will be deployed on AWS as well. 
+
+Kai insists on IaC, and after a discussion I concur, others have given their assent for the same as well. 
+
+The frontend requires, 
+
+Designing an empty frontend with the general skeletal structure, this involves finalising the css elements, the colour the theme etc, this can change as needed. 
+Coding any interaction logic and deciding the design pattern, MVVM or MVC and then following it.
+Connecting frontend to Mapbox, and other components of the backend
+
+The backend requires 
+
+getting data from the API endpoints from data.gov.au, as the data shared, doing this as a part of a Lambda function
+storing the data received from the endpoints into a well-designed postgresql database
+design the database
+processing historical data into a predictive model with weights
+using the predictive model weights and the latest sensor data together in context of the selected route to predict current crowds during the navigation. 
+for routing I looked at multiple solutions, mapbox seems ideal and better suited for us over google maps api. 
+
+Routing - a segue 
+So, route planning is a complex task in the modern scenario, requiring production quality algorithms, instead of something simple like Djikstra that does not take account so many real-world conditions. 
+Google maps API is very restrictive as we need to use google maps, its not customisable and most importantly the free tier of the Google API for getting multiple routes between two points is really hard to navigate and requires credit card info!! 
+Mapbox might be slightly less accurate in less crowded areas, but is quite good for extremely populous and popular places, which Melbourne CBD is, circumventing the biggest problem with Mapbox. As mapbox is more customisable, it is slightly more challenging to use, but the flexibility makes it worth it. Also the free tier gives us 50K free API calls, so that’s good! 
+
+Use API to get Latitude and Longitude and make search suggestions for addresses or drop a pin
+Use API to plan multiple routes between the two points. 
+Figure out how to find sensor locations in the vicinity of each route, and use the sensor data for crowd tracking, also highlight locations with no sensor data. 
+Algorithm to decide how crowded the route is by some form of averaging of crowd and path length and splits. 
+Map sensor refuges in the vicinity of the landmark. 
+Show a single route with all these details and make the map interactable.
+
+Highlight steps to access the API for Mapbox after account creation. 
+
+Create a workable offline version and then deploy it and improve it, so testing can be atomic. 
+
+Test plan basics : 
+
+Test plan for individual components and test cases, possibly unit test cases. 
+
+For this implementation offline, we only use crowd data from the following sources, either download a csv or use an API. 
+We use some javascript technology, and have a python backend or a javascript and python mix backend as needed.
+We replace postgresql database with local storage in csv or something. 
+Do not implement the landmark bit yet. 
+
+Pedestrian Counting System – Past Hour (Counts per Minute)
+
+https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-past-hour-counts-per-minute
+
+Pedestrian Counting System – Sensor Locations
+
+https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-sensor-locations
