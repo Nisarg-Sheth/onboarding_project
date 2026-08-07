@@ -1,0 +1,45 @@
+uSED AI to help with this - use this only for reference!!!
+
+PLEASE USE THIS ONLY AS A GENERIC TESTING TEMPLATE.
+
+# Sensor & Routing Logic Documentation
+
+## 1. Spatial Matching
+To determine which sensors are relevant to a user's route, we use spatial geometry:
+- The backend converts the Mapbox route coordinates (which form a GeoJSON LineString) into a Shapely `LineString` object.
+- It iterates through all 134 Melbourne Pedestrian Sensors (fetched and cached on startup).
+- It calculates the perpendicular distance from the sensor `Point` to the route `LineString`. 
+- If the distance is within 0.0005 degrees (approx 50 meters), the sensor is considered "on the route".
+
+## 2. Directional Aggregation
+The pedestrian sensors capture data directionally (e.g., `direction_1` = "North", `direction_2` = "South"). To provide an accurate crowd estimate, we need to know the pedestrian flow in the same direction the user is walking.
+- For each matched sensor, the backend finds the closest coordinate segment on the route.
+- It calculates the compass bearing (0-360 degrees) of that route segment.
+- This bearing is mapped to a cardinal direction (North, South, East, West).
+- The calculated route direction is matched against the sensor's `direction_1` and `direction_2` labels.
+- The matching direction column is selected. If neither matches, it falls back to `total_of_directions`.
+
+## 3. Temporal Extrapolation (Last 20 Minutes)
+To determine the *current* expected crowd level, we use recent historical data:
+- The backend queries the `pedestrian-counting-system-past-hour-counts-per-minute` endpoint specifically for the matched `location_id`.
+- It uses `order_by=sensing_datetime DESC` and `limit=20` to fetch exactly the last 20 records (which equates to the last 20 minutes of data).
+- We extract the values from the specific direction column identified in Step 2.
+- The values over the last 20 minutes are averaged to calculate the `extrapolated_count` (average people per minute traveling in that direction).
+
+## 4. Spatial Extrapolation (Handling Gaps)
+Sometimes sensors go offline or fail to report recent data (returning 0 records).
+- If a sensor on the route returns 0 valid records for the last 20 minutes, its `extrapolated_count` is considered missing.
+- To fill this gap, the backend performs spatial extrapolation by calculating the average `extrapolated_count` of all *active* sensors on the exact same route.
+- The offline sensor's value is replaced with this spatial average, and it is flagged with `spatial_extrapolated = True`.
+
+TO RUN - 
+
+Navigate to the current directory (backend) in any local terminal 
+
+Activate the virtual environment:
+
+.\venv\Scripts\activate
+
+Run the Flask server:
+
+python app.py
