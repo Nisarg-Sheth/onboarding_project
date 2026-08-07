@@ -1,0 +1,7 @@
+{
+  "Parameters": {
+    "EnvironmentName": "dev",
+    "DbHost": "localhost",
+    "DbPort": "5432"
+  }
+}
