@@ -1,0 +1,16 @@
+# Environment files
+.env
+.env.local
+.env.*
+!.env.example
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Build and package outputs
+node_modules/
+dist/
+build/
+*.zip
