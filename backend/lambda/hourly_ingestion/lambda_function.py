@@ -3,13 +3,16 @@ import json
 import urllib.request
 import pg8000
 
-# Environment variables injected by AWS
+# Environment variables: This is injected by AWS
 DB_HOST = os.getenv('DB_HOST')
 DB_PORT = int(os.getenv('DB_PORT', 5432))
 DB_NAME = os.getenv('DB_NAME')
 DB_USER = os.getenv('DB_USER')
 DB_PASSWORD = os.getenv('DB_PASSWORD')
-API_URL = os.getenv('API_URL', 'https://api.example.com/data')
+API_URL = os.getenv(
+    'API_URL',
+    'https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/pedestrian-counting-system-past-hour-counts-per-minute/records?order_by=sensing_datetime%20DESC&limit=100'
+)
 
 def lambda_handler(event, context):
     conn = None
@@ -20,10 +23,17 @@ def lambda_handler(event, context):
         with urllib.request.urlopen(req) as response:
             api_data = json.loads(response.read().decode('utf-8'))
 
-        # -------------------------------------------------------------
-        # TODO: Process `api_data` and extract your record tuples here
-        # records = [(row['field1'], row['field2']) for row in api_data]
-        # -------------------------------------------------------------
+        # Extract results array and align tuple order with LIVE_PEDESTRIAN_COUNT schema
+        raw_results = api_data.get("results", [])
+        records = [
+            (
+                row.get('sensing_datetime'),
+                row.get('location_id'),
+                row.get('direction_1', 0),
+                row.get('direction_2', 0)
+            )
+            for row in raw_results
+        ]
 
         # 2. Connect to RDS PostgreSQL
         conn = pg8000.connect(
@@ -35,15 +45,21 @@ def lambda_handler(event, context):
         )
         cursor = conn.cursor()
 
-        # -------------------------------------------------------------
-        # TODO: Execute your batch insert
-        # cursor.executemany("INSERT INTO ... VALUES (%s, %s)", records)
-        # conn.commit()
-        # -------------------------------------------------------------
+        #My SQL insert query
+        insert_query = """
+            INSERT INTO LIVE_PEDESTRIAN_COUNT (sensing_datetime, location_id, direction_1, direction_2)
+            VALUES (%s, %s, %s, %s)
+            ON CONFLICT (sensing_datetime, location_id) DO NOTHING;
+        """
+        cursor.executemany(insert_query, records)
+        conn.commit()
 
         return {
             'statusCode': 200,
-            'body': json.dumps({'message': 'API ingestion successful!'})
+            'body': json.dumps({
+                'message': 'API ingestion successful!',
+                'records_processed': len(records)
+            })
         }
 
     except Exception as e:
