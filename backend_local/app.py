@@ -5,6 +5,8 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 from shapely.geometry import LineString, Point
 
+from sensory_score import calculate_sensory_score
+
 app = Flask(__name__)
 CORS(app)
 
@@ -12,7 +14,7 @@ SENSOR_LOCATIONS = []
 
 def fetch_sensor_locations():
     global SENSOR_LOCATIONS
-    url = "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/pedestrian-counting-system-sensor-locations/records?limit=200"
+    url = "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/pedestrian-counting-system-sensor-locations/records?limit=100"
     try:
         response = requests.get(url)
         data = response.json()
@@ -150,7 +152,9 @@ def process_route_sensors():
         else:
             s['spatial_extrapolated'] = False
 
-    return jsonify({"sensors": matched_sensors})
+    sensory_score = calculate_sensory_score(matched_sensors)
+
+    return jsonify({"sensors": matched_sensors, "sensory_score": sensory_score})
 
 if __name__ == '__main__':
     app.run(port=8000, debug=True)
