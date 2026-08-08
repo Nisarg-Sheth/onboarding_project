@@ -36,7 +36,7 @@ Resources:
       Handler: lambda_function.lambda_handler
       Code:
         S3Bucket: fit5201-41-deployments-melbourne
-        S3Key: 192c05e638dfc0c08ae449e3e85254af
+        S3Key: 01d038dc58ba6ef07b7b62fc239a2b2a
       Role:
         Fn::GetAtt:
         - MyLambdaRole
