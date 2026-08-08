@@ -44,3 +44,12 @@ node_modules/
 dist/
 build/
 *.zip
+
+# Python dependencies
+pg8000/
+scramp/
+asn1crypto/
+dateutil/
+six.py
+*.dist-info/
+__pycache__/

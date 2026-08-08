@@ -2,13 +2,13 @@ import os
 import json
 import urllib.request
 import pg8000
+import boto3
 
-# Environment variables: This is injected by AWS
+# Static Environment Variables
 DB_HOST = os.getenv('DB_HOST', '').strip()
 DB_PORT = int(os.getenv('DB_PORT', '5432').strip())
 DB_NAME = os.getenv('DB_NAME', '').strip()
 DB_USER = os.getenv('DB_USER', '').strip()
-DB_PASSWORD = os.getenv('DB_PASSWORD', '').strip()
 API_URL = os.getenv(
     'API_URL',
     'https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/pedestrian-counting-system-past-hour-counts-per-minute/records?order_by=sensing_datetime%20DESC&limit=100'
@@ -18,6 +18,13 @@ def lambda_handler(event, context):
     conn = None
     cursor = None
     try:
+        # Move secret lookup INSIDE handler function
+        secret_arn = os.getenv('SECRET_ARN')
+        client = boto3.client('secretsmanager', region_name='ap-southeast-2')
+        response = client.get_secret_value(SecretId=secret_arn)
+        secret_json = json.loads(response['SecretString'])
+        DB_PASSWORD = secret_json['password']
+
         # 1. Fetch data from the API
         req = urllib.request.Request(API_URL, headers={'User-Agent': 'AWS-Lambda'})
         with urllib.request.urlopen(req) as response:
@@ -45,7 +52,7 @@ def lambda_handler(event, context):
         )
         cursor = conn.cursor()
 
-        #My SQL insert query
+        # SQL insert query
         insert_query = """
             INSERT INTO LIVE_PEDESTRIAN_COUNT (sensing_datetime, location_id, direction_1, direction_2)
             VALUES (%s, %s, %s, %s)

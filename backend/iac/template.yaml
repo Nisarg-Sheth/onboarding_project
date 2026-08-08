@@ -1,13 +1,55 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: Infrastructure template for the onboarding application
+Description: Infrastructure template for the onboarding application. Currently for the first lambda only.
 
 Resources:
-  ApiGatewayRestApi:
-    Type: AWS::ApiGateway::RestApi
+
+  MyLambdaRole:
+    Type: AWS::IAM::Role
     Properties:
-      Name: onboarding-api
-      Description: API Gateway for the backend service
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: LambdaExecutionPolicy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              # CloudWatch Logs Permission
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogGroup
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: arn:aws:logs:*:*:*
+              # Secrets Manager Permission
+              - Effect: Allow
+                Action:
+                  - secretsmanager:GetSecretValue
+                Resource: arn:aws:secretsmanager:ap-southeast-2:445416042986:secret:rds-db-secret-9is05E
+
+  HourlyIngestionFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: pedestrian-hourly-ingestion
+      Runtime: python3.11
+      Handler: lambda_function.lambda_handler
+      Code: ../lambda/hourly_ingestion
+      Role: !GetAtt MyLambdaRole.Arn
+      Timeout: 900  # 15 minutes (maximum allowed for AWS Lambda)
+      MemorySize: 256
+      Environment:
+        Variables:
+          DB_HOST: melbourne-pedestrian-db.ctiq6aimwqpm.ap-southeast-2.rds.amazonaws.com
+          DB_NAME: postgres
+          SECRET_ARN: arn:aws:secretsmanager:ap-southeast-2:445416042986:secret:rds-db-secret-9is05E
+
+
+
+
 
 Outputs:
-  ApiEndpoint:
-    Value: !Sub "https://${ApiGatewayRestApi}.execute-api.${AWS::Region}.amazonaws.com/prod"
+  HourlyIngestionFunctionArn:
