@@ -15,6 +15,11 @@ DB_PASSWORD = os.getenv("DB_PASSWORD")
 # 0.001 degrees is approx 100 meters - matches backend_local/app.py's THRESHOLD.
 THRESHOLD_DEGREES = 0.001
 
+# Per-sensor temporal averaging window, expressed as a row count (most
+# recent N records) rather than a time span - see the comment at the query
+# below for why. Matches backend_local/app.py's get_sensor_recent_data(limit=20).
+RECENT_RECORD_LIMIT = 20
+
 CORS_HEADERS = {
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Headers": "Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token",
@@ -127,13 +132,25 @@ def _match_sensors(cursor, coordinates):
         else:
             count_col = None  # falls back to total below
 
+        # Average over the RECENT_RECORD_LIMIT most recent rows for this
+        # sensor, regardless of how old they are - not a fixed time window.
+        # A time window (e.g. "last 20 minutes") is fragile against
+        # ingestion lag: if the pipeline falls behind real time by more than
+        # the window, every sensor reads as 0 records and the whole route
+        # scores as artificially quiet. Matches the original
+        # backend_local/app.py behavior (limit=20, ORDER BY ... DESC).
         cursor.execute(
             """
             SELECT AVG(direction_1), AVG(direction_2), AVG(direction_1 + direction_2), COUNT(*)
-            FROM LIVE_PEDESTRIAN_COUNT
-            WHERE location_id = %s AND sensing_datetime >= NOW() - INTERVAL '20 minutes'
+            FROM (
+                SELECT direction_1, direction_2
+                FROM LIVE_PEDESTRIAN_COUNT
+                WHERE location_id = %s
+                ORDER BY sensing_datetime DESC
+                LIMIT %s
+            ) AS recent
             """,
-            (sensor["location_id"],),
+            (sensor["location_id"], RECENT_RECORD_LIMIT),
         )
         avg_d1, avg_d2, avg_total, records_analyzed = cursor.fetchone()
 
