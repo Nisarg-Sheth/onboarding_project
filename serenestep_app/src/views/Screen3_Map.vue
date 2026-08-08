@@ -9,6 +9,13 @@ const route = useRoute()
 const mapContainer = ref(null)
 let map = null
 const error = ref('')
+const sensoryScore = ref(null)
+
+const SENSORY_LABEL_TO_PILL_COLOR = {
+  Low: 'green',
+  Medium: 'yellow',
+  High: 'red'
+}
 
 onMounted(async () => {
   const { slng, slat, elng, elat, routeIndex } = route.query
@@ -101,8 +108,9 @@ onMounted(async () => {
 
 const plotSensors = async (routeCoordinates) => {
   try {
-    const sensors = await getRouteSensors(routeCoordinates);
-    
+    const { sensors, sensoryScore: score } = await getRouteSensors(routeCoordinates);
+    sensoryScore.value = score;
+
     const features = sensors.map(sensor => {
       const count = sensor.extrapolated_count || 0;
       let color = '#10b981'; // Green (low)
@@ -250,10 +258,9 @@ onUnmounted(() => {
           <h2>Route {{ String.fromCharCode(65 + parseInt(route.query.routeIndex || 0)) }} &middot; Quiet</h2>
           <p class="subtitle text-muted">18 min &middot; 1.4 km</p>
           
-          <!-- TODO : This is currently set manually needs to be done based on actual sensory data.-->
-          <div class="sensory-load-pill">
-            <span class="pill-color green"></span>
-            <strong>22/100</strong> <span class="text-muted">sensory load</span>
+          <div v-if="sensoryScore" class="sensory-load-pill">
+            <span :class="['pill-color', SENSORY_LABEL_TO_PILL_COLOR[sensoryScore.label] || 'yellow']"></span>
+            <strong>{{ Math.round(sensoryScore.score) }}/100</strong> <span class="text-muted">{{ sensoryScore.label }} sensory load</span>
           </div>
 
 
@@ -355,6 +362,8 @@ onUnmounted(() => {
   border-radius: 8px;
 }
 .pill-color.green { background: var(--status-low); }
+.pill-color.yellow { background: var(--status-med); }
+.pill-color.red { background: var(--status-high); }
 
 .warning-box {
   background: #fffdf5;

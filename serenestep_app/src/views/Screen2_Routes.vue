@@ -25,18 +25,21 @@ onMounted(async () => {
     // Fetch 5 routes from Mapbox
     const fetchedRoutes = await getDirections(start, end)
     
-    // Fetch crowd data from Python backend for each route
-    const crowdPromises = fetchedRoutes.map(async (r) => {
-      const sensors = await getRouteSensors(r.geometry.coordinates);
-      let avgCrowd = 0;
-      if (sensors && sensors.length > 0) {
-        const total = sensors.reduce((acc, s) => acc + (s.extrapolated_count || 0), 0);
-        avgCrowd = total / sensors.length;
-      }
-      return { ...r, avgCrowd, sensorCount: sensors.length };
+    // Fetch crowd data and the backend-computed sensory score for each route.
+    // originalIndex is preserved so navigation still points at the right
+    // route in Screen3_Map.vue, which re-fetches the same 5 routes from
+    // Mapbox independently (in getDirections' original, unsorted order).
+    const crowdPromises = fetchedRoutes.map(async (r, originalIndex) => {
+      const { sensors, sensoryScore } = await getRouteSensors(r.geometry.coordinates);
+      return { ...r, sensoryScore, sensorCount: sensors.length, originalIndex };
     });
-    
-    routes.value = await Promise.all(crowdPromises);
+
+    const scoredRoutes = await Promise.all(crowdPromises);
+
+    // Rank by sensory load (quietest first), not by speed/distance.
+    scoredRoutes.sort((a, b) => a.sensoryScore.score - b.sensoryScore.score);
+
+    routes.value = scoredRoutes;
   } catch (err) {
     console.error(err)
     error.value = "Failed to fetch routes. Please check API key and connection."
@@ -64,10 +67,18 @@ const formatDistance = (meters) => {
   return `${(meters / 1000).toFixed(2)} km`
 }
 
-const getCrowdStatus = (avgCrowd) => {
-  if (avgCrowd < 5) return { text: 'Low', label: 'Quiet', class: 'pill-green', color: 'var(--status-low)' };
-  if (avgCrowd < 20) return { text: 'Medium', label: 'Balanced', class: 'pill-yellow', color: 'var(--status-med)' };
-  return { text: 'High', label: 'Fastest', class: 'pill-red', color: 'var(--status-high)' };
+// Maps the backend's Low/Medium/High sensory label (see
+// backend_local/sensory_score.py) to this screen's display copy/color.
+// Keeping classification itself sourced from the backend means this screen
+// and the map detail screen never disagree on a route's sensory band.
+const CROWD_STATUS_BY_LABEL = {
+  Low: { text: 'Low', label: 'Quiet', class: 'pill-green', color: 'var(--status-low)' },
+  Medium: { text: 'Medium', label: 'Balanced', class: 'pill-yellow', color: 'var(--status-med)' },
+  High: { text: 'High', label: 'Fastest', class: 'pill-red', color: 'var(--status-high)' },
+}
+
+const getCrowdStatus = (sensoryLabel) => {
+  return CROWD_STATUS_BY_LABEL[sensoryLabel] || CROWD_STATUS_BY_LABEL.Medium;
 }
 </script>
 
@@ -93,26 +104,26 @@ const getCrowdStatus = (avgCrowd) => {
       </div>
 
       <div v-else class="routes-list">
-        <article 
-          v-for="(r, index) in routes" 
-          :key="index"
+        <article
+          v-for="(r, index) in routes"
+          :key="r.originalIndex"
           class="route-card"
-          @click="selectRoute(index)"
+          @click="selectRoute(r.originalIndex)"
         >
           <header class="route-header">
-            <h3>Route {{ String.fromCharCode(65 + index) }} &middot; {{ getCrowdStatus(r.avgCrowd).label }}</h3>
+            <h3>Route {{ String.fromCharCode(65 + index) }} &middot; {{ getCrowdStatus(r.sensoryScore.label).label }}</h3>
             <div class="route-header-right">
-              <span :class="['status-pill', getCrowdStatus(r.avgCrowd).class]"></span>
+              <span :class="['status-pill', getCrowdStatus(r.sensoryScore.label).class]"></span>
               <span class="arrow">›</span>
             </div>
           </header>
-          
+
           <div class="progress-bar-container">
-            <div class="progress-bar-fill" :style="{ width: Math.min(100, r.avgCrowd * 2) + '%', backgroundColor: getCrowdStatus(r.avgCrowd).color }"></div>
+            <div class="progress-bar-fill" :style="{ width: r.sensoryScore.score + '%', backgroundColor: getCrowdStatus(r.sensoryScore.label).color }"></div>
           </div>
 
-          <div class="sensory-load-text" :style="{ color: getCrowdStatus(r.avgCrowd).color }">
-            <strong>Sensory load {{ Math.round(r.avgCrowd * 2) }}/100</strong>
+          <div class="sensory-load-text" :style="{ color: getCrowdStatus(r.sensoryScore.label).color }">
+            <strong>Sensory load {{ Math.round(r.sensoryScore.score) }}/100</strong>
             <span v-if="index === 0" class="recommended-text">Recommended</span>
           </div>
 
