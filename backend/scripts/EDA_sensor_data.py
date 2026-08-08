@@ -42,3 +42,9 @@ df_clean = df_clean.rename(columns={
 
 # 6. Convert NaN to None so Postgres receives SQL NULL for indoor sensors
 df_clean = df_clean.where(pd.notnull(df_clean), None)
+
+# 7. Save cleaned dataframe to CSV in the same directory
+output_filename = "sensor_data_cleaned.csv"
+df_clean.to_csv(output_filename, index=False)
+
+print(f"\nSuccessfully saved cleaned data to {output_filename}")
