@@ -12,7 +12,7 @@ SENSOR_LOCATIONS = []
 
 def fetch_sensor_locations():
     global SENSOR_LOCATIONS
-    url = "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/pedestrian-counting-system-sensor-locations/records?limit=200"
+    url = "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/pedestrian-counting-system-sensor-locations/records?limit=100"
     try:
         response = requests.get(url)
         data = response.json()
@@ -53,6 +53,22 @@ def get_sensor_recent_data(location_id, limit=30):
     except Exception as e:
         print(f"Error fetching data for {location_id}:", e)
         return []
+
+# Just a example of calculate, (0, 50, 100) should be improve
+def calculate_sensory_stress(crowd_count):
+    if crowd_count is None:
+        return 0, "unknown"
+
+    if crowd_count < 50:
+        level = "low"
+    elif crowd_count < 100:
+        level = "medium"
+    else:
+        level = "high"
+
+    score = min(round(crowd_count, 1), 100)
+
+    return score, level
 
 @app.route('/api/route-sensors', methods=['POST'])
 def process_route_sensors():
@@ -123,7 +139,8 @@ def process_route_sensors():
                 extrapolated_avg = sum(valid_counts) / len(valid_counts)
             else:
                 extrapolated_avg = 0
-                
+
+            sensory_score, stress_level = calculate_sensory_stress(extrapolated_avg)
             matched_sensors.append({
                 "location_id": sensor['location_id'],
                 "sensor_description": sensor.get('sensor_description'),
@@ -134,7 +151,10 @@ def process_route_sensors():
                 "sensor_directions": f"{dir1}/{dir2}",
                 "matched_column": count_col,
                 "extrapolated_count": extrapolated_avg,
-                "records_analyzed": len(valid_counts)
+                "records_analyzed": len(valid_counts),
+                # add stress score information
+                "sensory_score": sensory_score,
+                "stress_level": stress_level
             })
 
     # This is not an ideal logic, but is being used here for convinience.     
@@ -150,7 +170,27 @@ def process_route_sensors():
         else:
             s['spatial_extrapolated'] = False
 
-    return jsonify({"sensors": matched_sensors})
+        sensory_score, stress_level = calculate_sensory_stress(
+            s['extrapolated_count']
+        )
+
+        s['sensory_score'] = sensory_score
+        s['stress_level'] = stress_level
+        s['is_high_stress'] = stress_level == "high"
+
+    if matched_sensors:
+        overall_sensory_score = sum(
+            s['sensory_score'] for s in matched_sensors
+        ) / len(matched_sensors)
+    else:
+        overall_sensory_score = 0
+
+    overall_sensory_score = round(overall_sensory_score, 1)
+    
+    return jsonify({
+        "sensors": matched_sensors,
+        "overall_sensory_score": overall_sensory_score
+    })
 
 if __name__ == '__main__':
     app.run(port=8000, debug=True)

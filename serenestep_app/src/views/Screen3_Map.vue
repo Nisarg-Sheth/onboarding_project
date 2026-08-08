@@ -9,6 +9,7 @@ const route = useRoute()
 const mapContainer = ref(null)
 let map = null
 const error = ref('')
+const overallSensoryScore = ref(0)
 
 onMounted(async () => {
   const { slng, slat, elng, elat, routeIndex } = route.query
@@ -101,7 +102,9 @@ onMounted(async () => {
 
 const plotSensors = async (routeCoordinates) => {
   try {
-    const sensors = await getRouteSensors(routeCoordinates);
+    const result = await getRouteSensors(routeCoordinates);
+    const sensors = result.sensors;
+    overallSensoryScore.value = result.overallSensoryScore;
     
     const features = sensors.map(sensor => {
       const count = sensor.extrapolated_count || 0;
@@ -253,7 +256,8 @@ onUnmounted(() => {
           <!-- TODO : This is currently set manually needs to be done based on actual sensory data.-->
           <div class="sensory-load-pill">
             <span class="pill-color green"></span>
-            <strong>22/100</strong> <span class="text-muted">sensory load</span>
+            <strong>{{ overallSensoryScore }}/100</strong>
+            <span class="text-muted">sensory load</span>
           </div>
 
 

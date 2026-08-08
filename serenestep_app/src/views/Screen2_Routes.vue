@@ -27,13 +27,13 @@ onMounted(async () => {
     
     // Fetch crowd data from Python backend for each route
     const crowdPromises = fetchedRoutes.map(async (r) => {
-      const sensors = await getRouteSensors(r.geometry.coordinates);
-      let avgCrowd = 0;
-      if (sensors && sensors.length > 0) {
-        const total = sensors.reduce((acc, s) => acc + (s.extrapolated_count || 0), 0);
-        avgCrowd = total / sensors.length;
-      }
-      return { ...r, avgCrowd, sensorCount: sensors.length };
+      const result = await getRouteSensors(r.geometry.coordinates);
+      return {
+        ...r,
+        sensors: result.sensors,
+        sensoryScore: result.overallSensoryScore,
+        sensorCount: result.sensors.length
+      };
     });
     
     routes.value = await Promise.all(crowdPromises);
@@ -100,19 +100,19 @@ const getCrowdStatus = (avgCrowd) => {
           @click="selectRoute(index)"
         >
           <header class="route-header">
-            <h3>Route {{ String.fromCharCode(65 + index) }} &middot; {{ getCrowdStatus(r.avgCrowd).label }}</h3>
+            <h3>Route {{ String.fromCharCode(65 + index) }} &middot; {{ getCrowdStatus(r.sensoryScore).label }}</h3>
             <div class="route-header-right">
-              <span :class="['status-pill', getCrowdStatus(r.avgCrowd).class]"></span>
+              <span :class="['status-pill', getCrowdStatus(r.sensoryScore).class]"></span>
               <span class="arrow">›</span>
             </div>
           </header>
           
           <div class="progress-bar-container">
-            <div class="progress-bar-fill" :style="{ width: Math.min(100, r.avgCrowd * 2) + '%', backgroundColor: getCrowdStatus(r.avgCrowd).color }"></div>
+            <div class="progress-bar-fill" :style="{ width: Math.min(100, r.sensoryScore * 2) + '%', backgroundColor: getCrowdStatus(r.sensoryScore).color }"></div>
           </div>
 
-          <div class="sensory-load-text" :style="{ color: getCrowdStatus(r.avgCrowd).color }">
-            <strong>Sensory load {{ Math.round(r.avgCrowd * 2) }}/100</strong>
+          <div class="sensory-load-text" :style="{ color: getCrowdStatus(r.sensoryScore).color }">
+            <strong>Sensory load {{ Math.round(r.sensoryScore * 2) }}/100</strong>
             <span v-if="index === 0" class="recommended-text">Recommended</span>
           </div>
 

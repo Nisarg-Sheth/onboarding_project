@@ -99,7 +99,10 @@ export const getRouteSensors = async (coordinates) => {
       body: JSON.stringify({ coordinates })
     });
     const data = await response.json();
-    return data.sensors || [];
+    return {
+      sensors: data.sensors || [],
+      overallSensoryScore: data.overall_sensory_score || 0
+    };
   } catch (e) {
     console.error("Backend connection failed:", e);
     return [];
