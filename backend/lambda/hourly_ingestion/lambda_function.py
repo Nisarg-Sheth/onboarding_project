@@ -61,6 +61,14 @@ def lambda_handler(event, context):
         cursor.executemany(insert_query, records)
         conn.commit()
 
+        # SQL delete query
+        delete_query = """
+            DELETE FROM LIVE_PEDESTRIAN_COUNT
+            WHERE created_at < NOW() - INTERVAL '2 DAY';
+        """
+        cursor.execute(delete_query)
+        conn.commit()
+
         return {
             'statusCode': 200,
             'body': json.dumps({
