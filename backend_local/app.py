@@ -186,9 +186,21 @@ def process_route_sensors():
         overall_sensory_score = 0
 
     overall_sensory_score = round(overall_sensory_score, 1)
+
+    segments = []
+
+    for i, s in enumerate(matched_sensors):
+        segments.append({
+            "segment_id": i + 1,
+            "sensor_id": s["location_id"],
+            "crowd_count": s["extrapolated_count"],
+            "sensory_score": s["sensory_score"],
+            "stress_level": s["stress_level"]
+        })
     
     return jsonify({
         "sensors": matched_sensors,
+        "segments": segments,
         "overall_sensory_score": overall_sensory_score
     })
 

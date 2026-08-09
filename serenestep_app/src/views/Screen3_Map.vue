@@ -109,9 +109,8 @@ const plotSensors = async (routeCoordinates) => {
     const features = sensors.map(sensor => {
       const count = sensor.extrapolated_count || 0;
       let color = '#10b981'; // Green (low)
-      if (count > 5) color = '#f59e0b'; // Yellow (med)
-      if (count > 20) color = '#ef4444'; // Red (high)
-
+      if (sensor.stress_level === 'medium') color = '#f59e0b'; // Yellow (med)
+      if (sensor.stress_level === 'high') color = '#ef4444'; // Red (high)
       return {
         type: 'Feature',
         geometry: {
@@ -122,6 +121,7 @@ const plotSensors = async (routeCoordinates) => {
           id: sensor.location_id,
           name: sensor.sensor_description,
           count: count.toFixed(1),
+          stressLevel: sensor.stress_level,
           color: color,
           extrapolated: sensor.spatial_extrapolated
         }
@@ -154,7 +154,12 @@ const plotSensors = async (routeCoordinates) => {
       const coordinates = e.features[0].geometry.coordinates.slice();
       const props = e.features[0].properties;
       const warning = props.extrapolated ? '<br><small>(Spatially Extrapolated)</small>' : '';
-      const description = `<strong>${props.name}</strong><br>Past 20m Avg: ${props.count}/min ${warning}`;
+      const description = `
+        <strong>${props.name}</strong>
+        <br>Past 20m Avg: ${props.count}/min
+        <br>Sensory Stress: ${props.stressLevel}
+        ${warning}
+      `;
       
       new mapboxgl.Popup()
         .setLngLat(coordinates)
