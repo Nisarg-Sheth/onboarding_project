@@ -40,6 +40,7 @@ def lambda_handler(event, context):
                 row.get('direction_2', 0)
             )
             for row in raw_results
+            if row.get('sensing_datetime') is not None and row.get('location_id') is not None
         ]
 
         # 2. Connect to RDS PostgreSQL
