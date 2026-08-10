@@ -90,18 +90,23 @@ export const getLandmarks = async () => {
 };
 
 // TODO: Change this when the backend is created
-// Connect to local Python backend to process sensors along a route
+// Connect to local Python backend to process sensors along a route.
+// Returns both the matched sensors and the route's aggregate sensory score
+// (see backend_local/sensory_score.py for the calculation/thresholds).
 export const getRouteSensors = async (coordinates) => {
   try {
-    const response = await fetch('http://127.0.0.1:8000/api/route-sensors', {
+    const response = await fetch('https://uhpblzw3lc.execute-api.ap-southeast-2.amazonaws.com/api/route-sensors', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ coordinates })
     });
     const data = await response.json();
-    return data.sensors || [];
+    return {
+      sensors: data.sensors || [],
+      sensoryScore: data.sensory_score || { score: 50, label: 'Medium', sensor_count: 0 }
+    };
   } catch (e) {
     console.error("Backend connection failed:", e);
-    return [];
+    return { sensors: [], sensoryScore: { score: 50, label: 'Medium', sensor_count: 0 } };
   }
 };

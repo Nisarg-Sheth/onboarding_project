@@ -9,6 +9,10 @@ const route = useRoute()
 const routes = ref([])
 const loading = ref(true)
 const error = ref('')
+// originalIndex of whichever route has the shortest duration. Shown as a
+// "Fastest" tag - unless that same route is already the quietest (index 0,
+// tagged "Recommended"), in which case we don't double-tag it.
+const fastestOriginalIndex = ref(null)
 
 onMounted(async () => {
   const { slng, slat, elng, elat } = route.query
@@ -25,18 +29,38 @@ onMounted(async () => {
     // Fetch 5 routes from Mapbox
     const fetchedRoutes = await getDirections(start, end)
     
-    // Fetch crowd data from Python backend for each route
-    const crowdPromises = fetchedRoutes.map(async (r) => {
-      const sensors = await getRouteSensors(r.geometry.coordinates);
-      let avgCrowd = 0;
-      if (sensors && sensors.length > 0) {
-        const total = sensors.reduce((acc, s) => acc + (s.extrapolated_count || 0), 0);
-        avgCrowd = total / sensors.length;
-      }
-      return { ...r, avgCrowd, sensorCount: sensors.length };
+    // Fetch crowd data and the backend-computed sensory score for each route.
+    // originalIndex is preserved so navigation still points at the right
+    // route in Screen3_Map.vue, which re-fetches the same 5 routes from
+    // Mapbox independently (in getDirections' original, unsorted order).
+    const crowdPromises = fetchedRoutes.map(async (r, originalIndex) => {
+      const { sensors, sensoryScore } = await getRouteSensors(r.geometry.coordinates);
+      return { ...r, sensoryScore, sensorCount: sensors.length, originalIndex };
     });
-    
-    routes.value = await Promise.all(crowdPromises);
+
+    const scoredRoutes = await Promise.all(crowdPromises);
+
+    // Rank by sensory load (quietest first); when two routes tie on score,
+    // prefer the shorter one (duration is in seconds, from Mapbox).
+    // Compare ROUNDED scores (same rounding as the displayed "NN/100"), not
+    // the raw backend value - otherwise two routes that visually show the
+    // same score (e.g. both "69/100" from underlying 68.6 vs 69.4) would
+    // never be treated as tied, and the duration tie-break would silently
+    // never trigger even though the screen shows identical scores.
+    scoredRoutes.sort((a, b) => {
+      const scoreDiff = Math.round(a.sensoryScore.score) - Math.round(b.sensoryScore.score);
+      if (scoreDiff !== 0) return scoreDiff;
+      return a.duration - b.duration;
+    });
+
+    routes.value = scoredRoutes;
+
+    // Fastest by raw duration, independent of the sensory-load sort above.
+    // scoredRoutes is already sorted by score, so a duration tie is broken
+    // in favor of whichever of the tied routes has the better sensory score.
+    fastestOriginalIndex.value = scoredRoutes.reduce(
+      (fastest, r) => (r.duration < fastest.duration ? r : fastest)
+    ).originalIndex;
   } catch (err) {
     console.error(err)
     error.value = "Failed to fetch routes. Please check API key and connection."
@@ -45,12 +69,13 @@ onMounted(async () => {
   }
 })
 
-const selectRoute = (selectedRouteIndex) => {
+const selectRoute = (selectedRouteIndex, displayIndex) => {
   router.push({
     name: 'map',
     query: {
       ...route.query,
-      routeIndex: selectedRouteIndex
+      routeIndex: selectedRouteIndex, // position in Mapbox's original fetch order - used to re-select the correct route's data
+      displayIndex // position in this (sorted) list - used only for the "Route A/B/C" label, so it matches what was shown here
     }
   })
 }
@@ -64,10 +89,18 @@ const formatDistance = (meters) => {
   return `${(meters / 1000).toFixed(2)} km`
 }
 
-const getCrowdStatus = (avgCrowd) => {
-  if (avgCrowd < 5) return { text: 'Low', label: 'Quiet', class: 'pill-green', color: 'var(--status-low)' };
-  if (avgCrowd < 20) return { text: 'Medium', label: 'Balanced', class: 'pill-yellow', color: 'var(--status-med)' };
-  return { text: 'High', label: 'Fastest', class: 'pill-red', color: 'var(--status-high)' };
+// Maps the backend's Low/Medium/High sensory label (see
+// backend_local/sensory_score.py) to this screen's display copy/color.
+// Keeping classification itself sourced from the backend means this screen
+// and the map detail screen never disagree on a route's sensory band.
+const CROWD_STATUS_BY_LABEL = {
+  Low: { text: 'Low', label: 'Quiet', class: 'pill-green', color: 'var(--status-low)' },
+  Medium: { text: 'Medium', label: 'Moderate', class: 'pill-yellow', color: 'var(--status-med)' },
+  High: { text: 'High', label: 'Busy', class: 'pill-red', color: 'var(--status-high)' },
+}
+
+const getCrowdStatus = (sensoryLabel) => {
+  return CROWD_STATUS_BY_LABEL[sensoryLabel] || CROWD_STATUS_BY_LABEL.Medium;
 }
 </script>
 
@@ -93,27 +126,28 @@ const getCrowdStatus = (avgCrowd) => {
       </div>
 
       <div v-else class="routes-list">
-        <article 
-          v-for="(r, index) in routes" 
-          :key="index"
+        <article
+          v-for="(r, index) in routes"
+          :key="r.originalIndex"
           class="route-card"
-          @click="selectRoute(index)"
+          @click="selectRoute(r.originalIndex, index)"
         >
           <header class="route-header">
-            <h3>Route {{ String.fromCharCode(65 + index) }} &middot; {{ getCrowdStatus(r.avgCrowd).label }}</h3>
+            <h3>Route {{ String.fromCharCode(65 + index) }} &middot; {{ getCrowdStatus(r.sensoryScore.label).label }}</h3>
             <div class="route-header-right">
-              <span :class="['status-pill', getCrowdStatus(r.avgCrowd).class]"></span>
+              <span :class="['status-pill', getCrowdStatus(r.sensoryScore.label).class]"></span>
               <span class="arrow">›</span>
             </div>
           </header>
-          
+
           <div class="progress-bar-container">
-            <div class="progress-bar-fill" :style="{ width: Math.min(100, r.avgCrowd * 2) + '%', backgroundColor: getCrowdStatus(r.avgCrowd).color }"></div>
+            <div class="progress-bar-fill" :style="{ width: r.sensoryScore.score + '%', backgroundColor: getCrowdStatus(r.sensoryScore.label).color }"></div>
           </div>
 
-          <div class="sensory-load-text" :style="{ color: getCrowdStatus(r.avgCrowd).color }">
-            <strong>Sensory load {{ Math.round(r.avgCrowd * 2) }}/100</strong>
+          <div class="sensory-load-text" :style="{ color: getCrowdStatus(r.sensoryScore.label).color }">
+            <strong>Sensory load {{ Math.round(r.sensoryScore.score) }}/100</strong>
             <span v-if="index === 0" class="recommended-text">Recommended</span>
+            <span v-else-if="r.originalIndex === fastestOriginalIndex" class="fastest-text">Fastest</span>
           </div>
 
           <footer class="route-details">
@@ -244,6 +278,11 @@ h2 {
 
 .recommended-text {
   color: var(--primary-color);
+  font-weight: 700;
+}
+
+.fastest-text {
+  color: var(--text-muted);
   font-weight: 700;
 }
 
