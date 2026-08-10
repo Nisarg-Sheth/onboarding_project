@@ -10,11 +10,29 @@ const mapContainer = ref(null)
 let map = null
 const error = ref('')
 const sensoryScore = ref(null)
+const routeSummary = ref(null) // { duration (s), distance (m) } for the selected route
 
 const SENSORY_LABEL_TO_PILL_COLOR = {
   Low: 'green',
   Medium: 'yellow',
   High: 'red'
+}
+
+// Same wording as Screen2_Routes.vue's CROWD_STATUS_BY_LABEL, so a route
+// never gets called something different between the list and this screen.
+const SENSORY_LABEL_TO_STATUS_WORD = {
+  Low: 'Quiet',
+  Medium: 'Moderate',
+  High: 'Busy'
+}
+
+const formatDuration = (seconds) => {
+  const min = Math.round(seconds / 60)
+  return `${min} min`
+}
+
+const formatDistance = (meters) => {
+  return `${(meters / 1000).toFixed(2)} km`
 }
 
 onMounted(async () => {
@@ -44,6 +62,8 @@ onMounted(async () => {
       error.value = "Route not found.";
       return;
     }
+
+    routeSummary.value = { duration: selectedRoute.duration, distance: selectedRoute.distance }
 
     // Initialize Map
     map = new mapboxgl.Map({
@@ -255,8 +275,8 @@ onUnmounted(() => {
         
         <article class="route-info-box">
           <span class="text-caption">CALMER ROUTE</span>
-          <h2>Route {{ String.fromCharCode(65 + parseInt(route.query.routeIndex || 0)) }} &middot; Quiet</h2>
-          <p class="subtitle text-muted">18 min &middot; 1.4 km</p>
+          <h2>Route {{ String.fromCharCode(65 + parseInt(route.query.displayIndex ?? route.query.routeIndex ?? 0)) }} &middot; {{ sensoryScore ? (SENSORY_LABEL_TO_STATUS_WORD[sensoryScore.label] || 'Moderate') : '' }}</h2>
+          <p v-if="routeSummary" class="subtitle text-muted">{{ formatDuration(routeSummary.duration) }} &middot; {{ formatDistance(routeSummary.distance) }}</p>
           
           <div v-if="sensoryScore" class="sensory-load-pill">
             <span :class="['pill-color', SENSORY_LABEL_TO_PILL_COLOR[sensoryScore.label] || 'yellow']"></span>

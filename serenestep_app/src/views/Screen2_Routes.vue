@@ -53,12 +53,13 @@ onMounted(async () => {
   }
 })
 
-const selectRoute = (selectedRouteIndex) => {
+const selectRoute = (selectedRouteIndex, displayIndex) => {
   router.push({
     name: 'map',
     query: {
       ...route.query,
-      routeIndex: selectedRouteIndex
+      routeIndex: selectedRouteIndex, // position in Mapbox's original fetch order - used to re-select the correct route's data
+      displayIndex // position in this (sorted) list - used only for the "Route A/B/C" label, so it matches what was shown here
     }
   })
 }
@@ -78,8 +79,8 @@ const formatDistance = (meters) => {
 // and the map detail screen never disagree on a route's sensory band.
 const CROWD_STATUS_BY_LABEL = {
   Low: { text: 'Low', label: 'Quiet', class: 'pill-green', color: 'var(--status-low)' },
-  Medium: { text: 'Medium', label: 'Balanced', class: 'pill-yellow', color: 'var(--status-med)' },
-  High: { text: 'High', label: 'Fastest', class: 'pill-red', color: 'var(--status-high)' },
+  Medium: { text: 'Medium', label: 'Moderate', class: 'pill-yellow', color: 'var(--status-med)' },
+  High: { text: 'High', label: 'Busy', class: 'pill-red', color: 'var(--status-high)' },
 }
 
 const getCrowdStatus = (sensoryLabel) => {
@@ -113,7 +114,7 @@ const getCrowdStatus = (sensoryLabel) => {
           v-for="(r, index) in routes"
           :key="r.originalIndex"
           class="route-card"
-          @click="selectRoute(r.originalIndex)"
+          @click="selectRoute(r.originalIndex, index)"
         >
           <header class="route-header">
             <h3>Route {{ String.fromCharCode(65 + index) }} &middot; {{ getCrowdStatus(r.sensoryScore.label).label }}</h3>
