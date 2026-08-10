@@ -1,0 +1,84 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Infrastructure template for the onboarding application. Currently 
+  for the first lambda only.
+Resources:
+  MyLambdaRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: lambda.amazonaws.com
+          Action: sts:AssumeRole
+      Policies:
+      - PolicyName: LambdaExecutionPolicy
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action:
+            - logs:CreateLogGroup
+            - logs:CreateLogStream
+            - logs:PutLogEvents
+            Resource: arn:aws:logs:*:*:*
+          - Effect: Allow
+            Action:
+            - secretsmanager:GetSecretValue
+            Resource: 
+              arn:aws:secretsmanager:ap-southeast-2:445416042986:secret:rds-db-secret-9is05E
+  HourlyIngestionFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: pedestrian-hourly-ingestion
+      Runtime: python3.11
+      Handler: lambda_function.lambda_handler
+      Code:
+        S3Bucket: fit5201-41-deployments-melbourne
+        S3Key: 0b189a8cd94aad9de5595e06f317b78d
+      Role:
+        Fn::GetAtt:
+        - MyLambdaRole
+        - Arn
+      Timeout: 900
+      MemorySize: 256
+      Environment:
+        Variables:
+          DB_HOST: 
+            melbourne-pedestrian-db.ctiq6aimwqpm.ap-southeast-2.rds.amazonaws.com
+          DB_PORT: '5432'
+          DB_NAME: postgres
+          DB_USER: TP41_fit5201_db
+          SECRET_ARN: 
+            arn:aws:secretsmanager:ap-southeast-2:445416042986:secret:rds-db-secret-9is05E
+  PermissionForEventsToInvokeLambda:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName:
+        Ref: HourlyIngestionFunction
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn:
+        Fn::GetAtt:
+        - FifteenMinuteScheduleRule
+        - Arn
+  FifteenMinuteScheduleRule:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: FifteenMinuteScheduleRule
+      ScheduleExpression: rate(15 minutes)
+      State: ENABLED
+      Targets:
+      - Arn:
+          Fn::GetAtt:
+          - HourlyIngestionFunction
+          - Arn
+        Id: HourlyIngestionFunctionTarget
+Outputs:
+  HourlyIngestionFunctionArn:
+    Description: ARN of the Ingestion Lambda Function
+    Value:
+      Fn::GetAtt:
+      - HourlyIngestionFunction
+      - Arn
