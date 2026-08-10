@@ -12,8 +12,14 @@ DB_NAME = os.getenv("DB_NAME")
 DB_USER = os.getenv("DB_USER")
 DB_PASSWORD = os.getenv("DB_PASSWORD")
 
-# 0.001 degrees is approx 100 meters - matches backend_local/app.py's THRESHOLD.
-THRESHOLD_DEGREES = 0.001
+# Match radius, expressed directly in meters (see _closest_point_on_route).
+THRESHOLD_METERS = 100.0
+
+# Mean meters per degree of latitude (WGS84 approximation, ~constant
+# globally). Meters per degree of *longitude* is NOT constant - it shrinks
+# by cos(latitude) as you move away from the equator - see
+# _project_to_local_meters.
+METERS_PER_DEGREE_LAT = 111_320.0
 
 # Per-sensor temporal averaging window, expressed as a row count (most
 # recent N records) rather than a time span - see the comment at the query
@@ -45,32 +51,56 @@ def _get_db_connection():
     )
 
 
-def _point_segment_distance_deg(px, py, ax, ay, bx, by):
-    """Distance in degrees from point (px,py) to segment (ax,ay)-(bx,by).
+def _project_to_local_meters(lng, lat, ref_lat):
+    """Project (lng, lat) to local (x, y) meters, equirectangular approx.
 
-    Pure-Python replacement for shapely's LineString.distance(Point) - close
-    enough at city-block scale (same approximation backend_local/app.py's
-    comment already calls out: "outputs in degrees ... not the most
-    accurate but works to select sensors").
+    A degree of longitude covers less real-world distance than a degree of
+    latitude the further you get from the equator - at Melbourne's
+    latitude (~-37.8 deg) it's about 12% less (cos(37.8 deg) =~ 0.79). Scaling
+    longitude by cos(ref_lat) corrects for that, so x/y are both in "real"
+    meters and an ordinary Euclidean distance between two projected points
+    is accurate at city-block scale. `ref_lat` should be a latitude close
+    to both points being compared (their scale factor barely changes over
+    a few hundred meters, so any nearby latitude works).
     """
-    dx, dy = bx - ax, by - ay
-    if dx == 0 and dy == 0:
-        return math.hypot(px - ax, py - ay)
-    t = ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)
-    t = max(0.0, min(1.0, t))
-    proj_x, proj_y = ax + t * dx, ay + t * dy
-    return math.hypot(px - proj_x, py - proj_y)
+    x = lng * METERS_PER_DEGREE_LAT * math.cos(math.radians(ref_lat))
+    y = lat * METERS_PER_DEGREE_LAT
+    return x, y
 
 
-def _distance_to_route(lng, lat, coordinates):
-    return min(
-        _point_segment_distance_deg(
-            lng, lat,
-            coordinates[i][0], coordinates[i][1],
-            coordinates[i + 1][0], coordinates[i + 1][1],
-        )
-        for i in range(len(coordinates) - 1)
-    )
+def _closest_point_on_route(lng, lat, coordinates):
+    """Find the closest point on the whole route polyline to (lng, lat).
+
+    Replaces two previously-separate, occasionally-disagreeing lookups: a
+    point-to-segment distance search (used for the match-radius check) and
+    an independent nearest-*vertex* search (used only to pick a segment for
+    the bearing calculation). Vertices can be sparse - e.g. one long
+    straight stretch with no waypoints in between - so "nearest vertex"
+    could pick a different, wrong segment than the segment the sensor is
+    actually closest to, giving a bearing/direction that doesn't match
+    which segment the match-radius check used. This does one search and
+    returns the single winning segment for both purposes.
+
+    Returns (distance_meters, (segment_p1, segment_p2)).
+    """
+    sx, sy = _project_to_local_meters(lng, lat, lat)
+    best_distance = float("inf")
+    best_segment = None
+    for i in range(len(coordinates) - 1):
+        p1, p2 = coordinates[i], coordinates[i + 1]
+        ax, ay = _project_to_local_meters(p1[0], p1[1], lat)
+        bx, by = _project_to_local_meters(p2[0], p2[1], lat)
+        dx, dy = bx - ax, by - ay
+        if dx == 0 and dy == 0:
+            dist = math.hypot(sx - ax, sy - ay)
+        else:
+            t = ((sx - ax) * dx + (sy - ay) * dy) / (dx * dx + dy * dy)
+            t = max(0.0, min(1.0, t))
+            dist = math.hypot(sx - (ax + t * dx), sy - (ay + t * dy))
+        if dist < best_distance:
+            best_distance = dist
+            best_segment = (p1, p2)
+    return best_distance, best_segment
 
 
 def _calculate_bearing(p1, p2):
@@ -93,16 +123,6 @@ def _compass_direction(bearing):
     return "West"
 
 
-def _closest_segment(coordinates, lng, lat):
-    closest_idx = min(
-        range(len(coordinates)),
-        key=lambda i: math.hypot(coordinates[i][0] - lng, coordinates[i][1] - lat),
-    )
-    if closest_idx < len(coordinates) - 1:
-        return coordinates[closest_idx], coordinates[closest_idx + 1]
-    return coordinates[closest_idx - 1], coordinates[closest_idx]
-
-
 def _match_sensors(cursor, coordinates):
     cursor.execute(
         "SELECT location_id, sensor_description, latitude, longitude, "
@@ -116,10 +136,10 @@ def _match_sensors(cursor, coordinates):
         lng, lat = sensor["longitude"], sensor["latitude"]
         if lng is None or lat is None:
             continue
-        if _distance_to_route(lng, lat, coordinates) > THRESHOLD_DEGREES:
+        distance_meters, (p1, p2) = _closest_point_on_route(lng, lat, coordinates)
+        if distance_meters > THRESHOLD_METERS:
             continue
 
-        p1, p2 = _closest_segment(coordinates, lng, lat)
         bearing = _calculate_bearing(p1, p2)
         route_direction = _compass_direction(bearing)
 
@@ -173,6 +193,9 @@ def _match_sensors(cursor, coordinates):
             "matched_column": count_col or "total_of_directions",
             "extrapolated_count": extrapolated,
             "records_analyzed": int(records_analyzed or 0),
+            # Consumed by calculate_sensory_score() to weight closer sensors
+            # more heavily than ones near the edge of the match radius.
+            "distance_meters": round(distance_meters, 1),
         })
 
     return matched_sensors

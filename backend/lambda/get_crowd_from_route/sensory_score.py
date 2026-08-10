@@ -28,6 +28,21 @@ class SensoryScoreConfig:
     default_score: float = 50.0
     default_label: str = "Medium"
 
+    # Distance weighting: each sensor's contribution to the average is
+    # weighted by 1 / (distance_meters + distance_smoothing_meters). Smaller
+    # smoothing values make weight fall off faster with distance; a sensor
+    # right on the route (distance=0) always gets the maximum weight of
+    # 1 / distance_smoothing_meters regardless of this value, so it never
+    # divides by zero.
+    distance_smoothing_meters: float = 10.0
+
+    # How much the single loudest matched sensor (by raw extrapolated_count,
+    # not distance-weighted - if it's a matched sensor at all, the route
+    # passes within the match radius of it) pulls the score up, blended
+    # against the distance-weighted average. 0 = pure average (old
+    # behavior), 1 = score is driven entirely by the worst sensor.
+    peak_weight: float = 0.3
+
 
 DEFAULT_CONFIG = SensoryScoreConfig()
 
@@ -46,9 +61,18 @@ def classify_score(score, config=DEFAULT_CONFIG):
 def calculate_sensory_score(matched_sensors, config=DEFAULT_CONFIG):
     """Compute a deterministic 0-100 sensory score and label for a route.
 
-    `matched_sensors` is a list of dicts, each expected to expose an
-    `extrapolated_count` field (average pedestrians/min in the direction of
-    travel). Missing or falsy counts are treated as 0.
+    `matched_sensors` is a list of dicts, each expected to expose:
+      - `extrapolated_count`: average pedestrians/min in the direction of
+        travel. Missing or falsy counts are treated as 0.
+      - `distance_meters`: how far the sensor is from the route. Missing
+        counts as 0 (i.e. treated as right on the route / maximum weight).
+
+    The score blends two signals:
+      1. A distance-weighted average of extrapolated_count across all
+         matched sensors (closer sensors count more).
+      2. The single highest extrapolated_count among matched sensors (a
+         "peak"), so one genuinely loud segment isn't diluted away by an
+         otherwise-quiet average. Weighted in via `config.peak_weight`.
 
     Returns a dict: {"score": float, "label": str, "sensor_count": int}.
     Never raises for an empty/None `matched_sensors` (AC2) - it falls back
@@ -62,9 +86,18 @@ def calculate_sensory_score(matched_sensors, config=DEFAULT_CONFIG):
         }
 
     counts = [s.get("extrapolated_count") or 0 for s in matched_sensors]
-    avg_count = sum(counts) / len(counts)
+    distances = [s.get("distance_meters") or 0 for s in matched_sensors]
+    weights = [1.0 / (d + config.distance_smoothing_meters) for d in distances]
 
-    raw_score = (avg_count / config.max_reference_count) * 100
+    weighted_avg_count = sum(c * w for c, w in zip(counts, weights)) / sum(weights)
+    peak_count = max(counts)
+
+    blended_count = (
+        (1 - config.peak_weight) * weighted_avg_count
+        + config.peak_weight * peak_count
+    )
+
+    raw_score = (blended_count / config.max_reference_count) * 100
     score = max(0.0, min(100.0, raw_score))
 
     return {

@@ -36,8 +36,13 @@ onMounted(async () => {
 
     const scoredRoutes = await Promise.all(crowdPromises);
 
-    // Rank by sensory load (quietest first), not by speed/distance.
-    scoredRoutes.sort((a, b) => a.sensoryScore.score - b.sensoryScore.score);
+    // Rank by sensory load (quietest first); when two routes tie on score,
+    // prefer the shorter one (duration is in seconds, from Mapbox).
+    scoredRoutes.sort((a, b) => {
+      const scoreDiff = a.sensoryScore.score - b.sensoryScore.score;
+      if (scoreDiff !== 0) return scoreDiff;
+      return a.duration - b.duration;
+    });
 
     routes.value = scoredRoutes;
   } catch (err) {
