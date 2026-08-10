@@ -9,6 +9,10 @@ const route = useRoute()
 const routes = ref([])
 const loading = ref(true)
 const error = ref('')
+// originalIndex of whichever route has the shortest duration. Shown as a
+// "Fastest" tag - unless that same route is already the quietest (index 0,
+// tagged "Recommended"), in which case we don't double-tag it.
+const fastestOriginalIndex = ref(null)
 
 onMounted(async () => {
   const { slng, slat, elng, elat } = route.query
@@ -38,13 +42,25 @@ onMounted(async () => {
 
     // Rank by sensory load (quietest first); when two routes tie on score,
     // prefer the shorter one (duration is in seconds, from Mapbox).
+    // Compare ROUNDED scores (same rounding as the displayed "NN/100"), not
+    // the raw backend value - otherwise two routes that visually show the
+    // same score (e.g. both "69/100" from underlying 68.6 vs 69.4) would
+    // never be treated as tied, and the duration tie-break would silently
+    // never trigger even though the screen shows identical scores.
     scoredRoutes.sort((a, b) => {
-      const scoreDiff = a.sensoryScore.score - b.sensoryScore.score;
+      const scoreDiff = Math.round(a.sensoryScore.score) - Math.round(b.sensoryScore.score);
       if (scoreDiff !== 0) return scoreDiff;
       return a.duration - b.duration;
     });
 
     routes.value = scoredRoutes;
+
+    // Fastest by raw duration, independent of the sensory-load sort above.
+    // scoredRoutes is already sorted by score, so a duration tie is broken
+    // in favor of whichever of the tied routes has the better sensory score.
+    fastestOriginalIndex.value = scoredRoutes.reduce(
+      (fastest, r) => (r.duration < fastest.duration ? r : fastest)
+    ).originalIndex;
   } catch (err) {
     console.error(err)
     error.value = "Failed to fetch routes. Please check API key and connection."
@@ -131,6 +147,7 @@ const getCrowdStatus = (sensoryLabel) => {
           <div class="sensory-load-text" :style="{ color: getCrowdStatus(r.sensoryScore.label).color }">
             <strong>Sensory load {{ Math.round(r.sensoryScore.score) }}/100</strong>
             <span v-if="index === 0" class="recommended-text">Recommended</span>
+            <span v-else-if="r.originalIndex === fastestOriginalIndex" class="fastest-text">Fastest</span>
           </div>
 
           <footer class="route-details">
@@ -261,6 +278,11 @@ h2 {
 
 .recommended-text {
   color: var(--primary-color);
+  font-weight: 700;
+}
+
+.fastest-text {
+  color: var(--text-muted);
   font-weight: 700;
 }
 
