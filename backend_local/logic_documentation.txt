@@ -32,21 +32,6 @@ Sometimes sensors go offline or fail to report recent data (returning 0 records)
 - To fill this gap, the backend performs spatial extrapolation by calculating the average `extrapolated_count` of all *active* sensors on the exact same route.
 - The offline sensor's value is replaced with this spatial average, and it is flagged with `spatial_extrapolated = True`.
 
-## 5. Sensory Score Calculation & Route Classification
-Once sensors are matched to a route (steps 1-4 above), we reduce them to a single, deterministic 0-100 "sensory score" and a Low/Medium/High label so a
-route can be quickly compared against others.
-Implementation: `sensory_score.py`
-- We take the `extrapolated_count` from every matched sensor and average them.
-- The average is normalised to 0-100 against a configurable `max_reference_count` (default 50 people/min = score 100), then clamped to the [0, 100] range.
-- The score is mapped to a label using two configurable band boundaries:
-  | Score range        | Label  |
-  |------------------- |--------|
-  | 0 - 33 (inclusive) | Low    |
-  | 33.01 - 66         | Medium |
-  | 66.01 - 100        | High   |
-- If a route has no matched sensors at all, we do NOT error - we return a documented default of score=50 / label="Medium". This is intentionally the middle band rather than "Low", 
-  so the absence of sensor coverage is never presented to a sensory-sensitive user as a confirmed-quiet route.
-
 TO RUN - 
 
 Navigate to the current directory (backend) in any local terminal 
