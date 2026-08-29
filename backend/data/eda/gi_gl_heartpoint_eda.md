@@ -1629,3 +1629,148 @@ The aim is to measure:
 - whether food category information can reduce false positives.
 
 This will help determine whether fuzzy matching is suitable for candidate generation before a final GI integration strategy is selected.
+## 30. Fuzzy Matching Threshold Experiment
+
+Following the exact and normalised matching experiment, fuzzy string matching was evaluated on the food records that remained unmatched.
+
+The purpose of this experiment was to determine whether fuzzy food-name matching could improve candidate GI coverage, and to assess how sensitive the results are to different similarity thresholds.
+
+### 30.1 Experiment Input
+
+The experiment used:
+
+- 578 unique Glucofy food names
+- 11 foods already matched using exact/normalised matching
+- 567 foods entering fuzzy matching
+- 112 unique foods in the prototype GI reference dataset
+
+Fuzzy matching was performed using RapidFuzz `WRatio`.
+
+The fuzzy result is treated only as a candidate match and not as an authoritative GI match.
+
+### 30.2 Threshold Results
+
+| Similarity Threshold | Fuzzy Candidates | % of Previously Unmatched Foods | Overall Candidate Coverage |
+|---|---:|---:|---:|
+| >= 95 | 6 | 1.06% | 2.94% |
+| >= 90 | 60 | 10.58% | 12.28% |
+| >= 85 | 307 | 54.14% | 55.02% |
+| >= 80 | 314 | 55.38% | 56.23% |
+
+The overall candidate coverage includes the 11 records already matched through exact or normalised matching.
+
+### 30.3 Similarity Score Distribution
+
+| Similarity Score Range | Candidate Count |
+|---|---:|
+| 95–100 | 6 |
+| 90–95 | 54 |
+| 85–90 | 247 |
+| 80–85 | 7 |
+| 70–80 | 21 |
+| Below 70 | 232 |
+
+A substantial concentration of fuzzy candidates occurs in the 85–90 range.
+
+The candidate count increases from 60 at a threshold of 90 to 307 at a threshold of 85.
+
+This large increase suggests that lowering the threshold introduces many weak or ambiguous string-based similarities rather than only recovering clearly equivalent food descriptions.
+
+### 30.4 Initial Quality Observation
+
+Manual inspection of the fuzzy output identified both plausible and potentially incorrect candidate matches.
+
+Examples of plausible candidates include:
+
+- `Muesli` → `Muesli, average`
+- `Brown rice` → `Brown rice, steamed`
+- `Ice cream` → `Ice cream, regular, average`
+
+However, fuzzy matching also produced semantically questionable candidates such as:
+
+- `Syrup` → `Peach, canned in light syrup`
+- `Sugar` → `Banana cake, made with sugar`
+
+These examples demonstrate that a high string-similarity score does not necessarily indicate that two records represent the same food.
+
+A food name appearing as a token inside another description can produce a high score while referring to a different food item.
+
+### 30.5 Interpretation
+
+The experiment demonstrates that fuzzy matching can substantially increase candidate coverage, but coverage alone is not an appropriate measure of matching quality.
+
+In particular:
+
+- a threshold of 95 produces very few additional candidates;
+- a threshold of 90 produces a moderate number of candidates;
+- reducing the threshold to 85 causes a very large increase in candidates;
+- some candidates at approximately 90 similarity are already semantically incorrect.
+
+Therefore, no production fuzzy threshold should be selected from coverage statistics alone.
+
+Precision must first be estimated through manual review of candidate matches.
+
+### 30.6 Implication for GI Integration
+
+Fuzzy food-name matching should currently be treated as a candidate-generation mechanism rather than a direct GI assignment mechanism.
+
+The proposed process is:
+
+Unmatched nutrition food  
+→ fuzzy candidate generation  
+→ similarity score  
+→ additional attribute checks  
+→ verification / confidence decision  
+→ GI enrichment only when sufficiently reliable
+
+Additional attributes that may improve verification include:
+
+- food category
+- preparation state
+- brand/manufacturer
+- barcode/GTIN
+- serving information
+- ingredient information
+
+A fuzzy name match alone should not automatically populate an authoritative GI value.
+
+### 30.7 Current Threshold Position
+
+At this stage:
+
+- `>=95` may represent a high-confidence candidate group, but the sample size is very small.
+- `>=90` is a useful candidate-review range but cannot yet be treated as automatically valid.
+- `>=85` produces too many additional candidates to be accepted without substantial validation.
+- thresholds below 85 are not currently considered appropriate for automatic GI enrichment.
+
+The final threshold remains **TBC pending manual validation**.
+
+### 30.8 Next Validation Step
+
+The next step is to manually review the fuzzy candidates with similarity scores of 90 or above.
+
+Each candidate should be classified as:
+
+- `correct_match`
+- `possible_match`
+- `incorrect_match`
+
+The review will then be used to calculate approximate precision for the >=95 and >=90 threshold groups.
+
+This will provide a more meaningful basis for selecting a safe matching policy than candidate coverage alone.
+
+### 30.9 Output Artifacts
+
+The fuzzy matching experiment generated:
+
+`fuzzy_match_candidates.csv`
+
+Contains the best fuzzy GI-reference candidate for each previously unmatched Glucofy food together with similarity score and reference GI information.
+
+`fuzzy_match_summary.txt`
+
+Contains threshold coverage statistics and similarity-score distribution.
+
+The reproducible analysis logic is implemented in:
+
+`backend/data/eda/fuzzy_dataset_match.py`
