@@ -1426,3 +1426,206 @@ These results will provide the evidence required to finalise:
 - the food-source merge strategy;
 - the GI matching strategy;
 - and the Iteration 1 data-management plan.
+## 29. Cross-Dataset Matching Experiment
+
+A quantitative cross-dataset matching experiment was performed between the Glucofy nutrition dataset and the prototype GI reference dataset.
+
+The purpose of this experiment was to measure whether food records from two independently structured datasets could be combined using food-name matching rather than assuming compatibility from their documentation alone.
+
+### 29.1 Datasets Analysed
+
+**Glucofy nutrition dataset**
+
+- 578 unique normalised food names
+
+**Prototype GI reference dataset**
+
+- 112 unique normalised food names
+
+The GI reference used in this experiment is intentionally treated as a prototype reference rather than the final authoritative GI source.
+
+Its relatively small coverage must therefore be considered when interpreting the matching results.
+
+### 29.2 Matching Method
+
+Two matching stages were tested.
+
+#### Stage 1 – Exact Raw-Name Matching
+
+Food names were converted to a consistent case and compared directly.
+
+#### Stage 2 – Normalised Name Matching
+
+Food names were normalised by:
+
+- converting text to lowercase;
+- removing accents;
+- replacing `&` with `and`;
+- removing punctuation;
+- collapsing repeated whitespace.
+
+This was used to test whether simple formatting differences were preventing otherwise identical foods from matching.
+
+### 29.3 Matching Results
+
+| Metric | Result |
+|---|---:|
+| Glucofy unique foods | 578 |
+| GI reference unique foods | 112 |
+| Exact raw-name matches | 10 |
+| Exact raw-name match coverage | 1.73% |
+| Normalised-name matches | 11 |
+| Normalised-name match coverage | 1.90% |
+| Additional matches from normalisation | 1 |
+| Unmatched Glucofy foods | 567 |
+| Unmatched rate | 98.10% |
+
+Basic text normalisation therefore increased the number of matched foods from 10 to 11.
+
+The improvement was small, indicating that punctuation and text formatting differences alone do not explain the limited overlap between these datasets.
+
+### 29.4 Example Successful Matches
+
+Examples of foods successfully matched between the two datasets include:
+
+- Green peas
+- Chickpeas
+- Couscous
+- Watermelon
+- Grapes, black
+- Grapefruit
+- Raisins
+- Apple juice, unsweetened
+- Hamburger bun
+- Shortbread
+- Pumpernickel bread
+
+These examples demonstrate that direct matching is technically possible when food descriptions are sufficiently similar.
+
+### 29.5 Interpretation
+
+The experiment produced only 1.90% normalised-name coverage.
+
+However, this result should not be interpreted as meaning that 98.10% of foods are inherently impossible to match to GI data.
+
+Two separate limitations contribute to the low result:
+
+1. **Limited GI reference coverage**
+
+   The prototype GI reference contains only 112 unique foods compared with 578 foods in the Glucofy dataset.
+
+   Therefore, many Glucofy foods have no possible equivalent in the reference dataset regardless of the matching algorithm used.
+
+2. **Different food naming conventions**
+
+   Independent food datasets describe foods at different levels of specificity.
+
+   Differences may include:
+
+   - preparation method;
+   - brand information;
+   - serving description;
+   - food category;
+   - punctuation;
+   - ingredient wording;
+   - additional descriptive terms.
+
+The current result therefore shows that simple exact or basic normalised name matching is insufficient for production GI enrichment.
+
+It does not demonstrate that GI enrichment itself is infeasible.
+
+### 29.6 Implication for the DietAegis Data Plan
+
+The experiment provides evidence that DietAegis should not implement GI enrichment as a simple database join on food name.
+
+A production matching strategy should instead consider multiple matching attributes where available.
+
+Potential matching fields include:
+
+- normalised food name;
+- brand/manufacturer;
+- preparation state;
+- food category;
+- barcode/GTIN for branded products;
+- ingredient information;
+- serving or portion information.
+
+The backend should also preserve GI provenance and matching confidence rather than treating every candidate match as equivalent.
+
+### 29.7 Proposed Matching States
+
+A future backend integration could distinguish between:
+
+- `exact_match`
+- `normalised_match`
+- `fuzzy_candidate`
+- `manual_or_verified_match`
+- `unmatched`
+- `not_applicable`
+
+GI values should only be returned as confirmed values when the matching method provides sufficient confidence.
+
+Low-confidence fuzzy candidates should not automatically be presented as authoritative GI values.
+
+### 29.8 Merge Feasibility
+
+The experiment confirms that the two datasets can technically be merged after normalising their schemas and creating a common food-name field.
+
+However, the low direct overlap means that the merge should be treated as an enrichment operation rather than a full one-to-one join.
+
+The preferred architecture is therefore:
+
+Primary nutrition record  
+→ standardised food identity  
+→ attempt GI enrichment  
+→ retain GI value only when sufficiently reliable  
+→ preserve source and matching method  
+→ return GI unavailable when no reliable match exists
+
+This is preferable to forcing every nutrition record to contain a GI value.
+
+### 29.9 Output Artifacts
+
+The experiment generated the following reproducible outputs:
+
+`cross_dataset_match_results.csv`
+
+Contains the nutrition records together with GI-reference fields where a normalised match was found.
+
+`cross_dataset_unmatched_foods.csv`
+
+Contains food records that did not receive a normalised GI match.
+
+`cross_dataset_match_output.txt`
+
+Contains the quantitative summary and example matches.
+
+The matching logic is implemented in:
+
+`backend/data/eda/cross_dataset_match.py`
+
+### 29.10 Current Decision
+
+The current evidence supports the following decisions:
+
+1. Simple exact-name matching is insufficient for GI integration.
+2. Basic text normalisation provides only a small improvement.
+3. A larger validated GI reference source is required before production GI coverage can be estimated.
+4. Matching should use multiple food attributes rather than food name alone where possible.
+5. GI source and matching method should be retained in the backend schema.
+6. Unmatched records should return GI as unavailable rather than receiving an invented or weakly inferred value.
+7. Fuzzy matching should be explored as a candidate-generation method, but low-confidence fuzzy results should not automatically become ground-truth GI values.
+
+### 29.11 Next Quantitative Step
+
+The next experiment will evaluate fuzzy food-name matching for currently unmatched records.
+
+The aim is to measure:
+
+- how many additional candidate matches fuzzy matching can identify;
+- similarity-score distributions;
+- the effect of different confidence thresholds;
+- examples of correct and incorrect fuzzy matches;
+- whether food category information can reduce false positives.
+
+This will help determine whether fuzzy matching is suitable for candidate generation before a final GI integration strategy is selected.
