@@ -1095,3 +1095,334 @@ The immediate next step is therefore to:
 5. document search and calculation behaviour based on that fixed structure.
 
 This conclusion should be reviewed with the team before the PostgreSQL schema is finalised.
+## 28. Quantitative EDA – Glucofy Dataset
+
+A file-level exploratory data analysis was performed on the Glucofy nutrition dataset to assess its actual structure, completeness, numerical relationships and suitability for DietAegis.
+
+### 28.1 Dataset Size and Structure
+
+The analysed dataset contains:
+
+- 586 records
+- 11 columns
+- 578 unique food names
+- 17 food categories
+- approximately 100 KB of raw CSV data
+
+The available columns are:
+
+- `web-scraper-order`
+- `web-scraper-start-url`
+- `category-href`
+- `category`
+- `name`
+- `glycemic_index`
+- `glycemic_load`
+- `calories (kcal)`
+- `proteins (g)`
+- `carbohydrates (g)`
+- `fats (g)`
+
+The dataset therefore provides GI, GL and several basic macronutrient values within the same food record, making it useful for analysing relationships between glycaemic measures and nutritional composition.
+
+### 28.2 Data Quality
+
+The quantitative profiling produced the following results:
+
+- Missing values: 0% across all 11 columns
+- Fully duplicated rows: 0
+- Total records: 586
+- Unique food names: 578
+- Unique GI values: 65
+- Unique GL values: 279
+- Unique carbohydrate values: 312
+- Unique calorie values: 302
+- Unique protein values: 172
+- Unique fat values: 174
+- Food categories: 17
+
+Although no complete duplicate rows were identified, 586 records contain only 578 unique food names. This indicates that a small number of food names occur more than once even though the complete records are not duplicates.
+
+For DietAegis, this means food-name matching should not assume that a food name uniquely identifies one record. Duplicate-name handling, source tracking and additional matching attributes may be required when the data is integrated into the backend.
+
+### 28.3 Correlation Analysis
+
+Pearson and Spearman correlation analyses were performed on the numerical glycaemic and nutrition fields.
+
+| Variables | Pearson | Spearman |
+|---|---:|---:|
+| GI vs GL | 0.692 | 0.760 |
+| GI vs Carbohydrates | 0.486 | 0.548 |
+| GI vs Protein | -0.233 | -0.123 |
+| GI vs Fat | -0.295 | -0.158 |
+| GL vs Carbohydrates | 0.864 | 0.938 |
+| Calories vs Fat | 0.744 | 0.634 |
+
+The strongest observed relationship is between glycemic load and carbohydrate content:
+
+- Pearson correlation = 0.864
+- Spearman correlation = 0.938
+
+A relatively strong relationship is also observed between GI and GL:
+
+- Pearson correlation = 0.692
+- Spearman correlation = 0.760
+
+GI and carbohydrate show a moderate positive relationship:
+
+- Pearson correlation = 0.486
+- Spearman correlation = 0.548
+
+GI has weaker relationships with protein and fat.
+
+### 28.4 Interpretation
+
+The correlation results provide useful evidence for the proposed GI/GL data design.
+
+Glycemic load has a very strong relationship with carbohydrate content, while GI itself has only a moderate relationship with carbohydrate and weaker relationships with protein and fat.
+
+This means that the analysed data does not support deriving a precise GI value directly from basic macronutrient fields alone.
+
+A food with similar carbohydrate, protein and fat values may still have a different GI because GI is influenced by characteristics that are not fully represented by these basic nutritional fields.
+
+Therefore, for Iteration 1, the preferred flow remains:
+
+Food nutrition record  
+→ ground-truth/reference GI lookup  
+→ portion-adjusted carbohydrate  
+→ GL calculation
+
+rather than:
+
+Food nutrition record  
+→ direct mathematical GI estimation
+
+This supports the current decision to retain GI as an externally sourced or matched attribute rather than generating it from standard nutrition fields.
+
+### 28.5 Implication for GL Calculation
+
+Unlike GI, GL can be calculated once a reliable GI value and the amount of available carbohydrate for the consumed portion are known.
+
+The conceptual calculation is:
+
+`GL = GI × available carbohydrate in portion / 100`
+
+Therefore, the backend should obtain or calculate:
+
+- reliable GI value
+- carbohydrate per 100 g
+- user-selected portion weight
+- portion-adjusted carbohydrate
+
+before calculating GL.
+
+This means GL should be treated as a derived backend output rather than a required raw field in the primary food database.
+
+### 28.6 Relevance to DietAegis
+
+#### Strengths
+
+The Glucofy dataset has several useful characteristics for the current exploration:
+
+- GI and GL exist in the same records as basic nutrition fields.
+- No missing values were identified across the analysed 11 columns.
+- No fully duplicated rows were identified.
+- Food names and categories are available.
+- GI has sufficient variation for exploratory analysis.
+- GL has sufficient variation for exploratory analysis.
+- The dataset can support testing of GI/GL relationships.
+- The dataset can support early schema and integration prototyping.
+- It can help validate assumptions about which nutritional fields are useful when GI is available.
+
+#### Limitations
+
+The dataset also has important limitations for DietAegis:
+
+- It contains web-scraping metadata that is not required by the DietAegis production schema.
+- It is not specifically structured around the Australian food supply.
+- It does not provide a clear Australian branded-product identifier such as GTIN/barcode.
+- It does not contain several nutrition fields required for the proposed heart-related analysis, including:
+  - fibre
+  - sodium
+  - saturated fat
+- It does not contain detailed ingredient information.
+- Food-name duplication exists even though there are no fully duplicated rows.
+- Source provenance and authority should be validated before treating its GI values as authoritative ground truth.
+
+Therefore, the dataset is useful for analysis and integration testing, but it cannot independently provide the complete DietAegis food record required for Iteration 1.
+
+### 28.7 Fields Potentially Useful for Integration
+
+The following fields are directly useful or potentially useful for DietAegis:
+
+| Glucofy Field | DietAegis Use | Proposed Action |
+|---|---|---|
+| `name` | Food identification and matching | Normalise before matching |
+| `category` | Food classification | Retain where useful |
+| `glycemic_index` | GI enrichment | Retain with source/provenance |
+| `glycemic_load` | Validation/reference | Do not rely on as primary stored value |
+| `calories (kcal)` | Nutrition comparison | Standardise unit/serving basis |
+| `proteins (g)` | Nutrition field | Standardise unit/serving basis |
+| `carbohydrates (g)` | GL calculation and nutrition display | Standardise unit/serving basis |
+| `fats (g)` | Nutrition field | Standardise unit/serving basis |
+| `web-scraper-order` | Collection metadata | Exclude from production food schema |
+| `web-scraper-start-url` | Provenance/collection metadata | Do not expose as food attribute |
+| `category-href` | Collection metadata | Exclude from production food schema |
+
+This shows that only a subset of the raw dataset columns should be retained during integration.
+
+### 28.8 Proposed Normalisation for this Dataset
+
+Before integration, the Glucofy data should be transformed into a cleaner structure.
+
+Example mapping:
+
+`name`
+→ `food_name`
+→ `normalized_name`
+
+`category`
+→ `category`
+
+`glycemic_index`
+→ `gi_value`
+
+`calories (kcal)`
+→ standardised energy field
+
+`proteins (g)`
+→ standardised protein field
+
+`carbohydrates (g)`
+→ standardised carbohydrate field
+
+`fats (g)`
+→ standardised fat field
+
+Additional provenance fields should be added:
+
+- `gi_source`
+- `nutrition_source`
+- `source_record_id`
+- `source_dataset`
+
+Web-scraping fields should not be treated as normal food attributes.
+
+### 28.9 Current Integration Role
+
+Based on the quantitative EDA, Glucofy is currently most suitable for:
+
+- GI/GL relationship analysis
+- testing data-transformation logic
+- testing normalised food records
+- testing GI enrichment structures
+- testing duplicate-name handling
+- informing later cross-dataset matching experiments
+
+It is not currently recommended as:
+
+- the primary Australian generic-food source
+- the primary Australian branded-food source
+- the sole GI ground-truth database
+- the only nutrition source used by the application
+
+### 28.10 Current Decision
+
+The Glucofy dataset should be treated as a supplementary EDA and integration-development dataset.
+
+The quantitative findings reinforce the multi-source architecture already proposed for DietAegis.
+
+The current preferred source structure remains:
+
+**AFCD**
+→ Australian generic-food nutrition
+
+**AUSNUT**
+→ Australian food nutrition, portions, measures and preparation-related information where applicable
+
+**Australian Branded Food Database**
+→ Australian branded/commercial-product data where accessible
+
+**Open Food Facts**
+→ supplementary/fallback branded-product information
+
+**Validated tested GI reference**
+→ GI enrichment
+
+**CGMacros**
+→ later glucose-response/iAUC modelling rather than the Iteration 1 lookup source
+
+The next quantitative EDA step should therefore move from analysis of one dataset to cross-dataset integration analysis.
+
+### 28.11 Next Cross-Dataset EDA
+
+The next analysis should measure how well the available food datasets can actually be combined.
+
+The following should be calculated rather than assumed:
+
+1. Total number of food records in each source.
+2. Unique food-name count in each source.
+3. Missing-value percentage for fields required by DietAegis.
+4. Duplicate and duplicate-name frequency.
+5. Exact food-name overlap between datasets.
+6. Normalised food-name overlap after cleaning.
+7. Fuzzy-match coverage where exact matching fails.
+8. GI coverage after matching nutrition records to a GI reference.
+9. Number and percentage of unmatched foods.
+10. Generic-food versus branded-food matching performance.
+11. Availability of the fields required for GL calculation.
+12. Availability of the fields required for future Heart Point calculation.
+
+The outputs should include measurable statistics such as:
+
+- `total_foods`
+- `unique_foods`
+- `exact_matches`
+- `normalized_matches`
+- `fuzzy_matches`
+- `unmatched_foods`
+- `exact_match_rate`
+- `overall_candidate_match_rate`
+- `gi_coverage_rate`
+- `duplicate_name_count`
+
+These results can then be used to finalise the PostgreSQL schema, data-management plan and backend merge logic.
+
+### 28.12 EDA Evidence
+
+The quantitative analysis was performed using the reusable EDA script:
+
+`backend/data/eda/dataset_eda.py`
+
+The script currently reports:
+
+- dataset row count
+- column count
+- column names
+- data types
+- missing-value percentages
+- complete duplicate-row count
+- unique-value counts
+- Pearson correlations
+- Spearman correlations
+
+This provides a reproducible basis for extending the same profiling process to the remaining food datasets.
+
+### 28.13 Working Conclusion
+
+The first quantitative dataset analysis demonstrates that the project should not depend on a single food dataset.
+
+Glucofy provides useful GI, GL and macronutrient information with high completeness in the analysed file, but it lacks several fields and Australian-specific identifiers required by DietAegis.
+
+The observed correlations also support separating GI lookup from GL calculation rather than attempting to mathematically derive GI from basic nutrition values.
+
+The next priority is therefore not further conceptual comparison of datasets, but quantitative cross-dataset analysis to determine actual overlap, matching coverage and merge feasibility.
+
+These results will provide the evidence required to finalise:
+
+- the Iteration 1 source selection;
+- the normalised food schema;
+- the PostgreSQL field structure;
+- the food-source merge strategy;
+- the GI matching strategy;
+- and the Iteration 1 data-management plan.
