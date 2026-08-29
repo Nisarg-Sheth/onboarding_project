@@ -1,0 +1,76 @@
+
+============================================================
+DATASET: Example Dataset
+============================================================
+Rows: 586
+Columns: 11
+
+COLUMN NAMES
+['web-scraper-order', 'web-scraper-start-url', 'category-href', 'category', 'name', 'glycemic_index', 'glycemic_load', 'calories (kcal)', 'proteins (g)', 'carbohydrates (g)', 'fats (g)']
+
+DATA TYPES
+web-scraper-order         object
+web-scraper-start-url     object
+category-href             object
+category                  object
+name                      object
+glycemic_index             int64
+glycemic_load            float64
+calories (kcal)            int64
+proteins (g)             float64
+carbohydrates (g)        float64
+fats (g)                 float64
+dtype: object
+
+MISSING VALUES (%)
+web-scraper-order        0.0
+web-scraper-start-url    0.0
+category-href            0.0
+category                 0.0
+name                     0.0
+glycemic_index           0.0
+glycemic_load            0.0
+calories (kcal)          0.0
+proteins (g)             0.0
+carbohydrates (g)        0.0
+fats (g)                 0.0
+dtype: float64
+
+DUPLICATE ROWS
+0
+
+UNIQUE VALUES PER COLUMN
+web-scraper-order        586
+name                     578
+carbohydrates (g)        312
+calories (kcal)          302
+glycemic_load            279
+fats (g)                 174
+proteins (g)             172
+glycemic_index            65
+category-href             17
+category                  17
+web-scraper-start-url      2
+dtype: int64
+
+PEARSON CORRELATION
+                   glycemic_index  glycemic_load  ...  carbohydrates (g)  fats (g)
+glycemic_index              1.000          0.692  ...              0.486    -0.295
+glycemic_load               0.692          1.000  ...              0.864    -0.177
+calories (kcal)             0.010          0.369  ...              0.472     0.744
+proteins (g)               -0.233         -0.029  ...              0.071     0.277
+carbohydrates (g)           0.486          0.864  ...              1.000    -0.167
+fats (g)                   -0.295         -0.177  ...             -0.167     1.000
+
+[6 rows x 6 columns]
+
+SPEARMAN CORRELATION
+                   glycemic_index  glycemic_load  ...  carbohydrates (g)  fats (g)
+glycemic_index              1.000          0.760  ...              0.548    -0.158
+glycemic_load               0.760          1.000  ...              0.938    -0.060
+calories (kcal)             0.131          0.493  ...              0.575     0.634
+proteins (g)               -0.123          0.111  ...              0.164     0.628
+carbohydrates (g)           0.548          0.938  ...              1.000    -0.042
+fats (g)                   -0.158         -0.060  ...             -0.042     1.000
+
+[6 rows x 6 columns]

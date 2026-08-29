@@ -1,0 +1,568 @@
+glucofy_food,glucofy_category,normalised_glucofy_name,gi_reference_food,gi_reference_category,normalised_reference_name,similarity_score,gi,gload_reference,score_ge_95,score_ge_90,score_ge_85,score_ge_80
+Baguette (white),Baked products,baguette white,"Baguette, white, plain",BAKERY PRODUCTS AND BREADS,baguette white plain,95.0,95,14,True,True,True,True
+Hamburger,Fast foods,hamburger,Hamburger bun,BAKERY PRODUCTS AND BREADS,hamburger bun,95.0,61,9,True,True,True,True
+"Tortilla, White Corn",Grains,tortilla white corn,Corn tortilla,BAKERY PRODUCTS AND BREADS,corn tortilla,95.0,52,12,True,True,True,True
+"Chips, corn, salted",Fast foods,chips corn salted,"Corn chips, plain, salted",SNACK FOODS,corn chips plain salted,95.0,42,11,True,True,True,True
+Peach (canned in syrup),Fruits,peach canned in syrup,"Peach, canned in light syrup",FRUITS,peach canned in light syrup,95.0,52,9,True,True,True,True
+Whole Grain Spaghetti,Grains,whole grain spaghetti,"Spaghetti, whole-grain, boiled",PASTA and NOODLES,spaghetti whole grain boiled,95.0,42,17,True,True,True,True
+Parsnip,Vegetables,parsnip,Parsnips,VEGETABLES,parsnips,93.33,52,4,False,True,True,True
+Peanut,Nuts,peanut,Peanuts,BEANS AND NUTS,peanuts,92.31,13,1,False,True,True,True
+Pineapple Juice (unsweetened),Beverages,pineapple juice unsweetened,"Apple juice, unsweetened",BEVERAGES,apple juice unsweetened,92.0,41,12,False,True,True,True
+Grape Juice (unsweetened),Beverages,grape juice unsweetened,"Apple juice, unsweetened",BEVERAGES,apple juice unsweetened,91.3,41,12,False,True,True,True
+Glucose,Sweets,glucose,"Lucozade®, original (sparkling glucose drink)",BEVERAGES,lucozade original sparkling glucose drink,90.0,95,40,False,True,True,True
+Peanuts (Dry Roasted),Nuts,peanuts dry roasted,Peanuts,BEANS AND NUTS,peanuts,90.0,13,1,False,True,True,True
+Milk,Dairy,milk,"Milk, full-fat, average",DAIRY PRODUCTS AND ALTERNATIVES,milk full fat average,90.0,31,4,False,True,True,True
+Cream,Dairy,cream,Cream of Wheat®,BREAKFAST CEREALS AND RELATED PRODUCTS,cream of wheat,90.0,66,17,False,True,True,True
+Nuts (mix with raisins),Nuts,nuts mix with raisins,Raisins,FRUITS,raisins,90.0,64,28,False,True,True,True
+Grapefruit juice (unsweetened),Beverages,grapefruit juice unsweetened,Grapefruit,FRUITS,grapefruit,90.0,25,3,False,True,True,True
+Chickpeas (canned),Greens,chickpeas canned,Chickpeas,BEANS AND NUTS,chickpeas,90.0,10,3,False,True,True,True
+Potato chips,Fast foods,potato chips,"Potato chips, average",SNACK FOODS,potato chips average,90.0,56,12,False,True,True,True
+Corn chips,Fast foods,corn chips,"Corn chips, plain, salted",SNACK FOODS,corn chips plain salted,90.0,42,11,False,True,True,True
+Waffles,Baked products,waffles,"Waffles, Aunt Jemima®",BAKERY PRODUCTS AND BREADS,waffles aunt jemima,90.0,76,10,False,True,True,True
+Crackers,Baked products,crackers,Graham crackers,COOKIES AND CRACKERS,graham crackers,90.0,74,13,False,True,True,True
+Muesli,Grains,muesli,"Muesli, average",BREAKFAST CEREALS AND RELATED PRODUCTS,muesli average,90.0,56,10,False,True,True,True
+"Shortbread Cookies (Integral Flour, Sugar Free)",Baked products,shortbread cookies integral flour sugar free,Shortbread,COOKIES AND CRACKERS,shortbread,90.0,64,10,False,True,True,True
+Popcorn,Fast foods,popcorn,"Microwave popcorn, plain, average",SNACK FOODS,microwave popcorn plain average,90.0,65,7,False,True,True,True
+Honey,Sweets,honey,"Honey, average",MISCELLANEOUS,honey average,90.0,61,12,False,True,True,True
+Brown rice,Grains,brown rice,"Brown rice, steamed",GRAINS,brown rice steamed,90.0,50,16,False,True,True,True
+Yam,Grains,yam,"Yam, average",VEGETABLES,yam average,90.0,54,20,False,True,True,True
+Ice cream,Dairy,ice cream,"Ice cream, regular, average",DAIRY PRODUCTS AND ALTERNATIVES,ice cream regular average,90.0,62,8,False,True,True,True
+Syrup,Sweets,syrup,"Peach, canned in light syrup",FRUITS,peach canned in light syrup,90.0,52,9,False,True,True,True
+Sugar,Sweets,sugar,"Banana cake, made with sugar",BAKERY PRODUCTS AND BREADS,banana cake made with sugar,90.0,47,14,False,True,True,True
+Vanilla,Spices,vanilla,Vanilla cake w/ vanilla frosting (Betty Crocker),BAKERY PRODUCTS AND BREADS,vanilla cake w vanilla frosting betty crocker,90.0,42,24,False,True,True,True
+Yogurt,Dairy,yogurt,"Reduced-fat yogurt with fruit, average",DAIRY PRODUCTS AND ALTERNATIVES,reduced fat yogurt with fruit average,90.0,33,11,False,True,True,True
+Pear juice,Beverages,pear juice,"Pear, canned in pear juice",FRUITS,pear canned in pear juice,90.0,44,5,False,True,True,True
+Tomato juice,Beverages,tomato juice,"Tomato juice, canned, no sugar added",BEVERAGES,tomato juice canned no sugar added,90.0,38,4,False,True,True,True
+Orange juice,Beverages,orange juice,"Orange juice, unsweetened, average",BEVERAGES,orange juice unsweetened average,90.0,50,12,False,True,True,True
+Chicken,Meat,chicken,Chicken nuggets,MISCELLANEOUS,chicken nuggets,90.0,46,7,False,True,True,True
+Fat,Meat,fat,"Milk, full-fat, average",DAIRY PRODUCTS AND ALTERNATIVES,milk full fat average,90.0,31,4,False,True,True,True
+Apple juice,Beverages,apple juice,"Apple juice, unsweetened",BEVERAGES,apple juice unsweetened,90.0,41,12,False,True,True,True
+Grapefruit juice (sugar free),Beverages,grapefruit juice sugar free,Grapefruit,FRUITS,grapefruit,90.0,25,3,False,True,True,True
+Raisins (red and gold),Fruits,raisins red and gold,Raisins,FRUITS,raisins,90.0,64,28,False,True,True,True
+Green peas (canned),Greens,green peas canned,Green peas,VEGETABLES,green peas,90.0,54,4,False,True,True,True
+Dates,Fruits,dates,"Dates, dried, average",FRUITS,dates dried average,90.0,42,18,False,True,True,True
+Prunes,Fruits,prunes,"Prunes, pitted",FRUITS,prunes pitted,90.0,29,10,False,True,True,True
+Lentils (yellow),Greens,lentils yellow,Lentils,BEANS AND NUTS,lentils,90.0,28,5,False,True,True,True
+Lentils (green),Greens,lentils green,Lentils,BEANS AND NUTS,lentils,90.0,28,5,False,True,True,True
+Hummus,Greens,hummus,Hummus (chickpea salad dip),MISCELLANEOUS,hummus chickpea salad dip,90.0,6,0,False,True,True,True
+Sweet corn,Greens,sweet corn,Sweet corn on the cob,GRAINS,sweet corn on the cob,90.0,48,14,False,True,True,True
+Melon,Fruits,melon,Watermelon,FRUITS,watermelon,90.0,72,4,False,True,True,True
+Canned Grapefruit,Fruits,canned grapefruit,Grapefruit,FRUITS,grapefruit,90.0,25,3,False,True,True,True
+Quinoa (unprepared),Grains,quinoa unprepared,Quinoa,GRAINS,quinoa,90.0,53,13,False,True,True,True
+Quinoa (cooked),Grains,quinoa cooked,Quinoa,GRAINS,quinoa,90.0,53,13,False,True,True,True
+Cornflakes,Grains,cornflakes,"Cornflakes®, average",BREAKFAST CEREALS AND RELATED PRODUCTS,cornflakes average,90.0,81,20,False,True,True,True
+Bulgur,Grains,bulgur,"Bulgur, average",GRAINS,bulgur average,90.0,47,12,False,True,True,True
+Banana,Fruits,banana,"Banana cake, made with sugar",BAKERY PRODUCTS AND BREADS,banana cake made with sugar,90.0,47,14,False,True,True,True
+Grapes,Fruits,grapes,"Grapes, black",FRUITS,grapes black,90.0,59,11,False,True,True,True
+Quinoa flour,Grains,quinoa flour,Quinoa,GRAINS,quinoa,90.0,53,13,False,True,True,True
+Pita,Baked products,pita,"Pita bread, white",BAKERY PRODUCTS AND BREADS,pita bread white,90.0,68,10,False,True,True,True
+Pizza,Baked products,pizza,Pizza (plain - parmesan & tomato sauce),MISCELLANEOUS,pizza plain parmesan and tomato sauce,90.0,80,22,False,True,True,True
+Wheat bread,Baked products,wheat bread,"Whole wheat bread, average",BAKERY PRODUCTS AND BREADS,whole wheat bread average,90.0,69,9,False,True,True,True
+Rice cake,Baked products,rice cake,"Rice cakes, average",COOKIES AND CRACKERS,rice cakes average,90.0,82,17,False,True,True,True
+Applesauce (unsweetened),Fruits,applesauce unsweetened,"Apple juice, unsweetened",BEVERAGES,apple juice unsweetened,88.89,41,12,False,False,True,True
+Cashew nuts (salted),Nuts,cashew nuts salted,"Cashews, salted",BEANS AND NUTS,cashews salted,87.5,22,3,False,False,True,True
+Lemon juice (unsweetened),Beverages,lemon juice unsweetened,"Apple juice, unsweetened",BEVERAGES,apple juice unsweetened,86.96,41,12,False,False,True,True
+Green beans,Greens,green beans,Green peas,VEGETABLES,green peas,85.71,54,4,False,False,True,True
+White chocolate,Sweets,white chocolate,"White wheat flour bread, average",BAKERY PRODUCTS AND BREADS,white wheat flour bread average,85.5,75,11,False,False,True,True
+Whole Wheat Pasta,Grains,whole wheat pasta,50% cracked wheat kernel bread,BAKERY PRODUCTS AND BREADS,50 cracked wheat kernel bread,85.5,58,12,False,False,True,True
+Glucose (Dextrose),Sweets,glucose dextrose,"Lucozade®, original (sparkling glucose drink)",BEVERAGES,lucozade original sparkling glucose drink,85.5,95,40,False,False,True,True
+Maple syrup,Sweets,maple syrup,"Peach, canned in light syrup",FRUITS,peach canned in light syrup,85.5,52,9,False,False,True,True
+Oat milk (raw),Dairy,oat milk raw,"Milk, full-fat, average",DAIRY PRODUCTS AND ALTERNATIVES,milk full fat average,85.5,31,4,False,False,True,True
+Rice Milk,Dairy,rice milk,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+Soya milk,Dairy,soya milk,"Milk, full-fat, average",DAIRY PRODUCTS AND ALTERNATIVES,milk full fat average,85.5,31,4,False,False,True,True
+Chocolate milk,Dairy,chocolate milk,"Milk, full-fat, average",DAIRY PRODUCTS AND ALTERNATIVES,milk full fat average,85.5,31,4,False,False,True,True
+An Apple,Fruits,an apple,"Apple muffin, made w/rolled oats & sugar",BAKERY PRODUCTS AND BREADS,apple muffin made w rolled oats and sugar,85.5,44,13,False,False,True,True
+Corn Syrup (Dark),Sweets,corn syrup dark,"Peach, canned in light syrup",FRUITS,peach canned in light syrup,85.5,52,9,False,False,True,True
+Marmalade (sugar free),Sweets,marmalade sugar free,"Banana cake, made without sugar",BAKERY PRODUCTS AND BREADS,banana cake made without sugar,85.5,55,12,False,False,True,True
+Marmalade with sugar,Sweets,marmalade with sugar,"Banana cake, made without sugar",BAKERY PRODUCTS AND BREADS,banana cake made without sugar,85.5,55,12,False,False,True,True
+Almond paste (sugar free),Sweets,almond paste sugar free,"Apple muffin, made w/rolled oats & sugar",BAKERY PRODUCTS AND BREADS,apple muffin made w rolled oats and sugar,85.5,44,13,False,False,True,True
+Condensed milk with sugar,Sweets,condensed milk with sugar,"Apple muffin, made w/rolled oats & sugar",BAKERY PRODUCTS AND BREADS,apple muffin made w rolled oats and sugar,85.5,44,13,False,False,True,True
+Milk chocolate,Sweets,milk chocolate,"Milk, full-fat, average",DAIRY PRODUCTS AND ALTERNATIVES,milk full fat average,85.5,31,4,False,False,True,True
+Chocolate bar (with sugar),Sweets,chocolate bar with sugar,"Apple muffin, made w/rolled oats & sugar",BAKERY PRODUCTS AND BREADS,apple muffin made w rolled oats and sugar,85.5,44,13,False,False,True,True
+Air rice (analogue of popcorn),Sweets,air rice analogue of popcorn,Cream of Wheat®,BREAKFAST CEREALS AND RELATED PRODUCTS,cream of wheat,85.5,66,17,False,False,True,True
+Brown sugar,Sweets,brown sugar,"Banana cake, made with sugar",BAKERY PRODUCTS AND BREADS,banana cake made with sugar,85.5,47,14,False,False,True,True
+Condensed milk,Sweets,condensed milk,"Milk, full-fat, average",DAIRY PRODUCTS AND ALTERNATIVES,milk full fat average,85.5,31,4,False,False,True,True
+Pumpkin (boiled),Vegetables,pumpkin boiled,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+Glucose syrup,Sweets,glucose syrup,"Lucozade®, original (sparkling glucose drink)",BEVERAGES,lucozade original sparkling glucose drink,85.5,95,40,False,False,True,True
+Corn syrup,Sweets,corn syrup,Sweet corn on the cob,GRAINS,sweet corn on the cob,85.5,48,14,False,False,True,True
+Wheat syrup,Sweets,wheat syrup,50% cracked wheat kernel bread,BAKERY PRODUCTS AND BREADS,50 cracked wheat kernel bread,85.5,58,12,False,False,True,True
+Rice Syrup,Sweets,rice syrup,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+Chicory Syrup,Sweets,chicory syrup,"Peach, canned in light syrup",FRUITS,peach canned in light syrup,85.5,52,9,False,False,True,True
+Sorbet (sugar free),Sweets,sorbet sugar free,"Banana cake, made with sugar",BAKERY PRODUCTS AND BREADS,banana cake made with sugar,85.5,47,14,False,False,True,True
+Baguette (whole grain),Baked products,baguette whole grain,100% Whole Grain® bread (Natural Ovens),BAKERY PRODUCTS AND BREADS,100 whole grain bread natural ovens,85.5,51,7,False,False,True,True
+Bagel (wheat),Baked products,bagel wheat,"Bagel, white, frozen",BAKERY PRODUCTS AND BREADS,bagel white frozen,85.5,72,25,False,False,True,True
+Sorbet (with sugar),Sweets,sorbet with sugar,"Banana cake, made with sugar",BAKERY PRODUCTS AND BREADS,banana cake made with sugar,85.5,47,14,False,False,True,True
+Fruit Bar (strawberry),Sweets,fruit bar strawberry,"Reduced-fat yogurt with fruit, average",DAIRY PRODUCTS AND ALTERNATIVES,reduced fat yogurt with fruit average,85.5,33,11,False,False,True,True
+Peanut Oil (Sugar Free),Oils and sauces,peanut oil sugar free,"Apple muffin, made w/rolled oats & sugar",BAKERY PRODUCTS AND BREADS,apple muffin made w rolled oats and sugar,85.5,44,13,False,False,True,True
+Goose fat,Oils and sauces,goose fat,"Milk, full-fat, average",DAIRY PRODUCTS AND ALTERNATIVES,milk full fat average,85.5,31,4,False,False,True,True
+Fat (animal / vegetable),Oils and sauces,fat animal vegetable,"Reduced-fat yogurt with fruit, average",DAIRY PRODUCTS AND ALTERNATIVES,reduced fat yogurt with fruit average,85.5,33,11,False,False,True,True
+Strawberry Jam (High Sugar),Sweets,strawberry jam high sugar,"Apple muffin, made w/rolled oats & sugar",BAKERY PRODUCTS AND BREADS,apple muffin made w rolled oats and sugar,85.5,44,13,False,False,True,True
+Strawberry Jam (Low Sugar),Sweets,strawberry jam low sugar,"Apple muffin, made w/rolled oats & sugar",BAKERY PRODUCTS AND BREADS,apple muffin made w rolled oats and sugar,85.5,44,13,False,False,True,True
+Coconut Sugar,Sweets,coconut sugar,"Banana cake, made with sugar",BAKERY PRODUCTS AND BREADS,banana cake made with sugar,85.5,47,14,False,False,True,True
+Chocolate powder with sugar,Sweets,chocolate powder with sugar,"Apple muffin, made w/rolled oats & sugar",BAKERY PRODUCTS AND BREADS,apple muffin made w rolled oats and sugar,85.5,44,13,False,False,True,True
+Mustard (with sugar),Spices,mustard with sugar,"Banana cake, made with sugar",BAKERY PRODUCTS AND BREADS,banana cake made with sugar,85.5,47,14,False,False,True,True
+Yogurt 1.5% natural,Dairy,yogurt 1 5 natural,100% Whole Grain® bread (Natural Ovens),BAKERY PRODUCTS AND BREADS,100 whole grain bread natural ovens,85.5,51,7,False,False,True,True
+Sweet yogurt,Dairy,sweet yogurt,Sweet corn on the cob,GRAINS,sweet corn on the cob,85.5,48,14,False,False,True,True
+Whole milk,Dairy,whole milk,"Whole wheat bread, average",BAKERY PRODUCTS AND BREADS,whole wheat bread average,85.5,69,9,False,False,True,True
+Red rice,Grains,red rice,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+Rice flakes,Grains,rice flakes,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+A mixture of refined cereals with sugar,Grains,a mixture of refined cereals with sugar,Cream of Wheat®,BREAKFAST CEREALS AND RELATED PRODUCTS,cream of wheat,85.5,66,17,False,False,True,True
+Spaghetti al dente,Grains,spaghetti al dente,"Spaghetti, white, boiled, average",PASTA and NOODLES,spaghetti white boiled average,85.5,46,22,False,False,True,True
+Spaghetti bolognese,Grains,spaghetti bolognese,"Spaghetti, white, boiled, average",PASTA and NOODLES,spaghetti white boiled average,85.5,46,22,False,False,True,True
+Cottage cheese,Dairy,cottage cheese,Macaroni and Cheese (Kraft®),PASTA and NOODLES,macaroni and cheese kraft,85.5,64,33,False,False,True,True
+Cottage cheese 9% fat,Dairy,cottage cheese 9 fat,"Reduced-fat yogurt with fruit, average",DAIRY PRODUCTS AND ALTERNATIVES,reduced fat yogurt with fruit average,85.5,33,11,False,False,True,True
+Low-fat cottage cheese,Dairy,low fat cottage cheese,"Reduced-fat yogurt with fruit, average",DAIRY PRODUCTS AND ALTERNATIVES,reduced fat yogurt with fruit average,85.5,33,11,False,False,True,True
+Whole Grain (Rye),Grains,whole grain rye,"Whole wheat bread, average",BAKERY PRODUCTS AND BREADS,whole wheat bread average,85.5,69,9,False,False,True,True
+Barley porridge,Grains,barley porridge,"Coarse barley bread, 80% kernels",BAKERY PRODUCTS AND BREADS,coarse barley bread 80 kernels,85.5,34,7,False,False,True,True
+Barley flour,Grains,barley flour,"Coarse barley bread, 80% kernels",BAKERY PRODUCTS AND BREADS,coarse barley bread 80 kernels,85.5,34,7,False,False,True,True
+Mashed Tomato,Oils and sauces,mashed tomato,"Tomato juice, canned, no sugar added",BEVERAGES,tomato juice canned no sugar added,85.5,38,4,False,False,True,True
+White almond paste / puree (without sweeteners),Nuts,white almond paste puree without sweeteners,"Bagel, white, frozen",BAKERY PRODUCTS AND BREADS,bagel white frozen,85.5,72,25,False,False,True,True
+Soup with chicken and mushrooms,Soups,soup with chicken and mushrooms,"M & M's®, peanut",SNACK FOODS,m and m s peanut,85.5,33,6,False,False,True,True
+Tomato soup,Soups,tomato soup,"Tomato juice, canned, no sugar added",BEVERAGES,tomato juice canned no sugar added,85.5,38,4,False,False,True,True
+Chicory (drink),Beverages,chicory drink,"Fanta®, orange soft drink",BEVERAGES,fanta orange soft drink,85.5,68,23,False,False,True,True
+Apple cider (brut),Beverages,apple cider brut,"Apple muffin, made w/rolled oats & sugar",BAKERY PRODUCTS AND BREADS,apple muffin made w rolled oats and sugar,85.5,44,13,False,False,True,True
+Instant potatoes,Fast foods,instant potatoes,"Instant mashed potato, average",VEGETABLES,instant mashed potato average,85.5,87,17,False,False,True,True
+Instant noodles,Fast foods,instant noodles,"Instant oatmeal, average",BREAKFAST CEREALS AND RELATED PRODUCTS,instant oatmeal average,85.5,79,21,False,False,True,True
+"Vanilla ice cream (regular, with sugar)",Dairy,vanilla ice cream regular with sugar,Cream of Wheat®,BREAKFAST CEREALS AND RELATED PRODUCTS,cream of wheat,85.5,66,17,False,False,True,True
+Tamarind (sweet),Nuts,tamarind sweet,Sweet corn on the cob,GRAINS,sweet corn on the cob,85.5,48,14,False,False,True,True
+"Ice cream (skim, vanilla)",Dairy,ice cream skim vanilla,Vanilla cake w/ vanilla frosting (Betty Crocker),BAKERY PRODUCTS AND BREADS,vanilla cake w vanilla frosting betty crocker,85.5,42,24,False,False,True,True
+Skim cheese,Dairy,skim cheese,"Milk, skim, average",DAIRY PRODUCTS AND ALTERNATIVES,milk skim average,85.5,31,4,False,False,True,True
+Cream (18%),Dairy,cream 18,Cream of Wheat®,BREAKFAST CEREALS AND RELATED PRODUCTS,cream of wheat,85.5,66,17,False,False,True,True
+Cream (30%),Dairy,cream 30,Cream of Wheat®,BREAKFAST CEREALS AND RELATED PRODUCTS,cream of wheat,85.5,66,17,False,False,True,True
+Cream (10%),Dairy,cream 10,Cream of Wheat®,BREAKFAST CEREALS AND RELATED PRODUCTS,cream of wheat,85.5,66,17,False,False,True,True
+Sour cream,Dairy,sour cream,"Cream of Wheat®, Instant",BREAKFAST CEREALS AND RELATED PRODUCTS,cream of wheat instant,85.5,74,22,False,False,True,True
+Sour cream (20%),Dairy,sour cream 20,"Cream of Wheat®, Instant",BREAKFAST CEREALS AND RELATED PRODUCTS,cream of wheat instant,85.5,74,22,False,False,True,True
+Soya cream,Dairy,soya cream,"Cream of Wheat®, Instant",BREAKFAST CEREALS AND RELATED PRODUCTS,cream of wheat instant,85.5,74,22,False,False,True,True
+Ice cream (with fructose),Dairy,ice cream with fructose,Cream of Wheat®,BREAKFAST CEREALS AND RELATED PRODUCTS,cream of wheat,85.5,66,17,False,False,True,True
+Pesto (sauce),Oils and sauces,pesto sauce,Pizza (plain - parmesan & tomato sauce),MISCELLANEOUS,pizza plain parmesan and tomato sauce,85.5,80,22,False,False,True,True
+Vegetable fat,Oils and sauces,vegetable fat,"Milk, full-fat, average",DAIRY PRODUCTS AND ALTERNATIVES,milk full fat average,85.5,31,4,False,False,True,True
+Butter (high fat),Oils and sauces,butter high fat,"Reduced-fat yogurt with fruit, average",DAIRY PRODUCTS AND ALTERNATIVES,reduced fat yogurt with fruit average,85.5,33,11,False,False,True,True
+Soy sauce,Oils and sauces,soy sauce,"Soy beans, average",BEANS AND NUTS,soy beans average,85.5,15,1,False,False,True,True
+Soya flour,Grains,soya flour,"White wheat flour bread, average",BAKERY PRODUCTS AND BREADS,white wheat flour bread average,85.5,75,11,False,False,True,True
+Whole milk 3%,Dairy,whole milk 3,"Whole wheat bread, average",BAKERY PRODUCTS AND BREADS,whole wheat bread average,85.5,69,9,False,False,True,True
+Agave (syrup),Beverages,agave syrup,"Peach, canned in light syrup",FRUITS,peach canned in light syrup,85.5,52,9,False,False,True,True
+Orange juice (freshly squeezed and sugar free),Beverages,orange juice freshly squeezed and sugar free,"Banana cake, made with sugar",BAKERY PRODUCTS AND BREADS,banana cake made with sugar,85.5,47,14,False,False,True,True
+Coffee beans,Beverages,coffee beans,"Navy beans, average",BEANS AND NUTS,navy beans average,85.5,39,12,False,False,True,True
+Cocoa Powder (Sugar Free),Beverages,cocoa powder sugar free,"Apple muffin, made w/rolled oats & sugar",BAKERY PRODUCTS AND BREADS,apple muffin made w rolled oats and sugar,85.5,44,13,False,False,True,True
+Corn pasta,Grains,corn pasta,Sweet corn on the cob,GRAINS,sweet corn on the cob,85.5,48,14,False,False,True,True
+Spelled wheat,Grains,spelled wheat,50% cracked wheat kernel bread,BAKERY PRODUCTS AND BREADS,50 cracked wheat kernel bread,85.5,58,12,False,False,True,True
+Sticky rice,Grains,sticky rice,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+"Soft drinks (soda, cola)",Beverages,soft drinks soda cola,Soda crackers,COOKIES AND CRACKERS,soda crackers,85.5,74,12,False,False,True,True
+"Cheese (Mozzarella, pressed cottage cheese, etc.)",Dairy,cheese mozzarella pressed cottage cheese etc,Macaroni and Cheese (Kraft®),PASTA and NOODLES,macaroni and cheese kraft,85.5,64,33,False,False,True,True
+Processed cheese,Dairy,processed cheese,Macaroni and Cheese (Kraft®),PASTA and NOODLES,macaroni and cheese kraft,85.5,64,33,False,False,True,True
+Tofu cheese,Dairy,tofu cheese,Macaroni and Cheese (Kraft®),PASTA and NOODLES,macaroni and cheese kraft,85.5,64,33,False,False,True,True
+"Passion fruit, granadilla (fresh)",Fruits,passion fruit granadilla fresh,Fruit Roll-Ups®,SNACK FOODS,fruit roll ups,85.5,99,24,False,False,True,True
+Black currant (fresh berry),Fruits,black currant fresh berry,"Grapes, black",FRUITS,grapes black,85.5,59,11,False,False,True,True
+Pineapple juice (sugar free),Beverages,pineapple juice sugar free,"Apple muffin, made w/rolled oats & sugar",BAKERY PRODUCTS AND BREADS,apple muffin made w rolled oats and sugar,85.5,44,13,False,False,True,True
+Grape juice (sugar free),Beverages,grape juice sugar free,"Apple muffin, made w/rolled oats & sugar",BAKERY PRODUCTS AND BREADS,apple muffin made w rolled oats and sugar,85.5,44,13,False,False,True,True
+Skim milk,Dairy,skim milk,"Milk, full-fat, average",DAIRY PRODUCTS AND ALTERNATIVES,milk full fat average,85.5,31,4,False,False,True,True
+Rye crackers,Baked products,rye crackers,"Rye crisps, average",COOKIES AND CRACKERS,rye crisps average,85.5,64,11,False,False,True,True
+Cranberry juice (sugar free),Beverages,cranberry juice sugar free,"Apple muffin, made w/rolled oats & sugar",BAKERY PRODUCTS AND BREADS,apple muffin made w rolled oats and sugar,85.5,44,13,False,False,True,True
+Red beet juice,Beverages,red beet juice,"Apple juice, unsweetened",BEVERAGES,apple juice unsweetened,85.5,41,12,False,False,True,True
+French baguette made from wheat flour,Baked products,french baguette made from wheat flour,"Baguette, white, plain",BAKERY PRODUCTS AND BREADS,baguette white plain,85.5,95,14,False,False,True,True
+Apple juice (sugar free),Beverages,apple juice sugar free,"Apple muffin, made w/rolled oats & sugar",BAKERY PRODUCTS AND BREADS,apple muffin made w rolled oats and sugar,85.5,44,13,False,False,True,True
+Quince (canned / jelly with sugar),Fruits,quince canned jelly with sugar,"Apple muffin, made w/rolled oats & w/o sugar",BAKERY PRODUCTS AND BREADS,apple muffin made w rolled oats and w o sugar,85.5,48,9,False,False,True,True
+Quince (fresh fruit),Fruits,quince fresh fruit,"Reduced-fat yogurt with fruit, average",DAIRY PRODUCTS AND ALTERNATIVES,reduced fat yogurt with fruit average,85.5,33,11,False,False,True,True
+Orange (fresh fruit),Fruits,orange fresh fruit,"Gatorade, orange flavor (US formula)",BEVERAGES,gatorade orange flavor us formula,85.5,89,13,False,False,True,True
+Fat Pork,Meat,fat pork,"Milk, full-fat, average",DAIRY PRODUCTS AND ALTERNATIVES,milk full fat average,85.5,31,4,False,False,True,True
+Boiled veal,Meat,boiled veal,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+String Beans (Fresh),Greens,string beans fresh,Baked beans,BEANS AND NUTS,baked beans,85.5,40,6,False,False,True,True
+White beans,Greens,white beans,"Bagel, white, frozen",BAKERY PRODUCTS AND BREADS,bagel white frozen,85.5,72,25,False,False,True,True
+White beans (boiled),Greens,white beans boiled,"White wheat flour bread, average",BAKERY PRODUCTS AND BREADS,white wheat flour bread average,85.5,75,11,False,False,True,True
+"Peas (green, fresh)",Greens,peas green fresh,Green peas,VEGETABLES,green peas,85.5,54,4,False,False,True,True
+"Peas (frozen, boiled)",Greens,peas frozen boiled,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+Instant rice,Grains,instant rice,"Cream of Wheat®, Instant",BREAKFAST CEREALS AND RELATED PRODUCTS,cream of wheat instant,85.5,74,22,False,False,True,True
+Boiled lamb,Meat,boiled lamb,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+Boiled lean beef,Meat,boiled lean beef,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+Boiled beef tongue,Meat,boiled beef tongue,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+Turkey (boiled),Meat,turkey boiled,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+Wild rice (black),Grains,wild rice black,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+Carrot Juice (unsweetened),Beverages,carrot juice unsweetened,Cranberry juice cocktail (Ocean Spray®),BEVERAGES,cranberry juice cocktail ocean spray,85.5,68,24,False,False,True,True
+Pear (fresh fruit),Fruits,pear fresh fruit,"Reduced-fat yogurt with fruit, average",DAIRY PRODUCTS AND ALTERNATIVES,reduced fat yogurt with fruit average,85.5,33,11,False,False,True,True
+Long grain rice,Grains,long grain rice,100% Whole Grain® bread (Natural Ovens),BAKERY PRODUCTS AND BREADS,100 whole grain bread natural ovens,85.5,51,7,False,False,True,True
+Whole Grain Wheat,Grains,whole grain wheat,50% cracked wheat kernel bread,BAKERY PRODUCTS AND BREADS,50 cracked wheat kernel bread,85.5,58,12,False,False,True,True
+"Wheat flour, white (unenriched)",Grains,wheat flour white unenriched,"Bagel, white, frozen",BAKERY PRODUCTS AND BREADS,bagel white frozen,85.5,72,25,False,False,True,True
+Wheat flakes,Grains,wheat flakes,50% cracked wheat kernel bread,BAKERY PRODUCTS AND BREADS,50 cracked wheat kernel bread,85.5,58,12,False,False,True,True
+Rye flakes,Grains,rye flakes,"Rye crisps, average",COOKIES AND CRACKERS,rye crisps average,85.5,64,11,False,False,True,True
+Flavored Rice,Grains,flavored rice,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+Basmati Rice,Grains,basmati rice,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+Unpeeled Basmati Rice,Grains,unpeeled basmati rice,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+White rice standard,Grains,white rice standard,"White wheat flour bread, average",BAKERY PRODUCTS AND BREADS,white wheat flour bread average,85.5,75,11,False,False,True,True
+Chickpea flour,Grains,chickpea flour,"White wheat flour bread, average",BAKERY PRODUCTS AND BREADS,white wheat flour bread average,85.5,75,11,False,False,True,True
+Peeled wheat flour (whole grain),Grains,peeled wheat flour whole grain,Wheat tortilla,BAKERY PRODUCTS AND BREADS,wheat tortilla,85.5,30,8,False,False,True,True
+Premium wheat flour,Grains,premium wheat flour,50% cracked wheat kernel bread,BAKERY PRODUCTS AND BREADS,50 cracked wheat kernel bread,85.5,58,12,False,False,True,True
+Whole grain rye flour,Grains,whole grain rye flour,100% Whole Grain® bread (Natural Ovens),BAKERY PRODUCTS AND BREADS,100 whole grain bread natural ovens,85.5,51,7,False,False,True,True
+Rice flour,Grains,rice flour,"White wheat flour bread, average",BAKERY PRODUCTS AND BREADS,white wheat flour bread average,85.5,75,11,False,False,True,True
+Boiled chicken breast,Meat,boiled chicken breast,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+Rice Jasmine,Grains,rice jasmine,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+Fig (dried),Fruits,fig dried,"Dates, dried, average",FRUITS,dates dried average,85.5,42,18,False,False,True,True
+Ravioli (from soft wheat),Other,ravioli from soft wheat,Wheat tortilla,BAKERY PRODUCTS AND BREADS,wheat tortilla,85.5,30,8,False,False,True,True
+Peeled peas (fresh),Greens,peeled peas fresh,Green peas,VEGETABLES,green peas,85.5,54,4,False,False,True,True
+Dried fruits,Fruits,dried fruits,"Dates, dried, average",FRUITS,dates dried average,85.5,42,18,False,False,True,True
+Ravioli (from durum wheat),Other,ravioli from durum wheat,Wheat tortilla,BAKERY PRODUCTS AND BREADS,wheat tortilla,85.5,30,8,False,False,True,True
+Dried dates,Fruits,dried dates,"Dates, dried, average",FRUITS,dates dried average,85.5,42,18,False,False,True,True
+Sweet cherry,Fruits,sweet cherry,Sweet corn on the cob,GRAINS,sweet corn on the cob,85.5,48,14,False,False,True,True
+"Sweet potato (batata, yam)",Vegetables,sweet potato batata yam,"Yam, average",VEGETABLES,yam average,85.5,54,20,False,False,True,True
+Dried apples,Fruits,dried apples,"Dates, dried, average",FRUITS,dates dried average,85.5,42,18,False,False,True,True
+Tangerine (canned),Fruits,tangerine canned,"Tomato juice, canned, no sugar added",BEVERAGES,tomato juice canned no sugar added,85.5,38,4,False,False,True,True
+Passion fruit,Fruits,passion fruit,"Reduced-fat yogurt with fruit, average",DAIRY PRODUCTS AND ALTERNATIVES,reduced fat yogurt with fruit average,85.5,33,11,False,False,True,True
+Nectarine (fresh fruit),Fruits,nectarine fresh fruit,"Reduced-fat yogurt with fruit, average",DAIRY PRODUCTS AND ALTERNATIVES,reduced fat yogurt with fruit average,85.5,33,11,False,False,True,True
+Prickly pear (fresh fruit),Fruits,prickly pear fresh fruit,"Reduced-fat yogurt with fruit, average",DAIRY PRODUCTS AND ALTERNATIVES,reduced fat yogurt with fruit average,85.5,33,11,False,False,True,True
+White flour bread,Baked products,white flour bread,"Coarse barley bread, 80% kernels",BAKERY PRODUCTS AND BREADS,coarse barley bread 80 kernels,85.5,34,7,False,False,True,True
+Brown yeast bread,Baked products,brown yeast bread,"Coarse barley bread, 80% kernels",BAKERY PRODUCTS AND BREADS,coarse barley bread 80 kernels,85.5,34,7,False,False,True,True
+Beans (cooked),Greens,beans cooked,"Navy beans, average",BEANS AND NUTS,navy beans average,85.5,39,12,False,False,True,True
+Azuki Beans,Greens,azuki beans,"Navy beans, average",BEANS AND NUTS,navy beans average,85.5,39,12,False,False,True,True
+Buckwheat bread,Baked products,buckwheat bread,"Coarse barley bread, 80% kernels",BAKERY PRODUCTS AND BREADS,coarse barley bread 80 kernels,85.5,34,7,False,False,True,True
+Red beans,Greens,red beans,"Navy beans, average",BEANS AND NUTS,navy beans average,85.5,39,12,False,False,True,True
+Gluten free white bread,Baked products,gluten free white bread,100% Whole Grain® bread (Natural Ovens),BAKERY PRODUCTS AND BREADS,100 whole grain bread natural ovens,85.5,51,7,False,False,True,True
+Сorn (canned),Grains,orn canned,"Tomato juice, canned, no sugar added",BEVERAGES,tomato juice canned no sugar added,85.5,38,4,False,False,True,True
+Plain / Spotted Beans (Fresh),Greens,plain spotted beans fresh,Baked beans,BEANS AND NUTS,baked beans,85.5,40,6,False,False,True,True
+"Motley beans, borlotti, roman beans",Greens,motley beans borlotti roman beans,Baked beans,BEANS AND NUTS,baked beans,85.5,40,6,False,False,True,True
+White bread “baguette”,Baked products,white bread baguette,"Coarse barley bread, 80% kernels",BAKERY PRODUCTS AND BREADS,coarse barley bread 80 kernels,85.5,34,7,False,False,True,True
+Boiled sweetcorn,Greens,boiled sweetcorn,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+"Turnip (cooked, boiled)",Vegetables,turnip cooked boiled,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+Peach (fresh fruit),Fruits,peach fresh fruit,"Reduced-fat yogurt with fruit, average",DAIRY PRODUCTS AND ALTERNATIVES,reduced fat yogurt with fruit average,85.5,33,11,False,False,True,True
+Plantano (Raw),Fruits,plantano raw,"Banana, raw, average",FRUITS,banana raw average,85.5,48,11,False,False,True,True
+Canned pears,Fruits,canned pears,"Tomato juice, canned, no sugar added",BEVERAGES,tomato juice canned no sugar added,85.5,38,4,False,False,True,True
+Pears (dried),Fruits,pears dried,"Dates, dried, average",FRUITS,dates dried average,85.5,42,18,False,False,True,True
+Turnip (raw),Vegetables,turnip raw,"Banana, raw, average",FRUITS,banana raw average,85.5,48,11,False,False,True,True
+Durum wheat vermicelli,Grains,durum wheat vermicelli,Wheat tortilla,BAKERY PRODUCTS AND BREADS,wheat tortilla,85.5,30,8,False,False,True,True
+Wild rice,Grains,wild rice,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+Yellow corn,Grains,yellow corn,Sweet corn on the cob,GRAINS,sweet corn on the cob,85.5,48,14,False,False,True,True
+Beets (Boiled),Vegetables,beets boiled,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+Buckwheat flour,Grains,buckwheat flour,"White wheat flour bread, average",BAKERY PRODUCTS AND BREADS,white wheat flour bread average,85.5,75,11,False,False,True,True
+Wholemeal flour,Grains,wholemeal flour,"White wheat flour bread, average",BAKERY PRODUCTS AND BREADS,white wheat flour bread average,85.5,75,11,False,False,True,True
+Arroroot Flour,Grains,arroroot flour,"White wheat flour bread, average",BAKERY PRODUCTS AND BREADS,white wheat flour bread average,85.5,75,11,False,False,True,True
+Kamut flour,Grains,kamut flour,"White wheat flour bread, average",BAKERY PRODUCTS AND BREADS,white wheat flour bread average,85.5,75,11,False,False,True,True
+Lemon (Fresh Fruit),Fruits,lemon fresh fruit,"Reduced-fat yogurt with fruit, average",DAIRY PRODUCTS AND ALTERNATIVES,reduced fat yogurt with fruit average,85.5,33,11,False,False,True,True
+Lychee (fresh fruit),Fruits,lychee fresh fruit,"Reduced-fat yogurt with fruit, average",DAIRY PRODUCTS AND ALTERNATIVES,reduced fat yogurt with fruit average,85.5,33,11,False,False,True,True
+Energy bar (sugar free),Grains,energy bar sugar free,"Apple muffin, made w/rolled oats & sugar",BAKERY PRODUCTS AND BREADS,apple muffin made w rolled oats and sugar,85.5,44,13,False,False,True,True
+"Cereals, whole (sugar free)",Grains,cereals whole sugar free,"Apple muffin, made w/rolled oats & sugar",BAKERY PRODUCTS AND BREADS,apple muffin made w rolled oats and sugar,85.5,44,13,False,False,True,True
+"Kamut, Egyptian Wheat (cooked)",Grains,kamut egyptian wheat cooked,Wheat tortilla,BAKERY PRODUCTS AND BREADS,wheat tortilla,85.5,30,8,False,False,True,True
+Potato flour (starch),Grains,potato flour starch,"White wheat flour bread, average",BAKERY PRODUCTS AND BREADS,white wheat flour bread average,85.5,75,11,False,False,True,True
+"Falafel (from beans, fava)",Greens,falafel from beans fava,Baked beans,BEANS AND NUTS,baked beans,85.5,40,6,False,False,True,True
+Falafel (chickpea),Greens,falafel chickpea,Hummus (chickpea salad dip),MISCELLANEOUS,hummus chickpea salad dip,85.5,6,0,False,False,True,True
+"Sweet pepper (red, green), paprika",Vegetables,sweet pepper red green paprika,Green peas,VEGETABLES,green peas,85.5,54,4,False,False,True,True
+Sweet pepper,Vegetables,sweet pepper,Sweet corn on the cob,GRAINS,sweet corn on the cob,85.5,48,14,False,False,True,True
+Corn starch,Grains,corn starch,Sweet corn on the cob,GRAINS,sweet corn on the cob,85.5,48,14,False,False,True,True
+Pearl barley (steamed),Grains,pearl barley steamed,"Coarse barley bread, 80% kernels",BAKERY PRODUCTS AND BREADS,coarse barley bread 80 kernels,85.5,34,7,False,False,True,True
+Barley groats,Grains,barley groats,"Coarse barley bread, 80% kernels",BAKERY PRODUCTS AND BREADS,coarse barley bread 80 kernels,85.5,34,7,False,False,True,True
+Muesli (sugar free),Grains,muesli sugar free,"Banana cake, made with sugar",BAKERY PRODUCTS AND BREADS,banana cake made with sugar,85.5,47,14,False,False,True,True
+Muesli (with sugar or honey),Grains,muesli with sugar or honey,"Apple muffin, made w/rolled oats & sugar",BAKERY PRODUCTS AND BREADS,apple muffin made w rolled oats and sugar,85.5,44,13,False,False,True,True
+"Oats, Hercules",Grains,oats hercules,"Apple muffin, made w/rolled oats & sugar",BAKERY PRODUCTS AND BREADS,apple muffin made w rolled oats and sugar,85.5,44,13,False,False,True,True
+Instant oats porridge,Grains,instant oats porridge,"Apple muffin, made w/rolled oats & sugar",BAKERY PRODUCTS AND BREADS,apple muffin made w rolled oats and sugar,85.5,44,13,False,False,True,True
+Oatmeal (cooked on the water),Grains,oatmeal cooked on the water,"Oatmeal, average",BREAKFAST CEREALS AND RELATED PRODUCTS,oatmeal average,85.5,55,13,False,False,True,True
+Fresh corn,Grains,fresh corn,Sweet corn on the cob,GRAINS,sweet corn on the cob,85.5,48,14,False,False,True,True
+Chilli Green (Fresh),Vegetables,chilli green fresh,Green peas,VEGETABLES,green peas,85.5,54,4,False,False,True,True
+Rice noodles,Grains,rice noodles,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+Amaranth (analogue of popcorn),Grains,amaranth analogue of popcorn,Cream of Wheat®,BREAKFAST CEREALS AND RELATED PRODUCTS,cream of wheat,85.5,66,17,False,False,True,True
+"White corn, sweet corn, frozen corn",Grains,white corn sweet corn frozen corn,"Bagel, white, frozen",BAKERY PRODUCTS AND BREADS,bagel white frozen,85.5,72,25,False,False,True,True
+Boiled potatoes,Vegetables,boiled potatoes,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+Pasta (from durum wheat),Grains,pasta from durum wheat,Wheat tortilla,BAKERY PRODUCTS AND BREADS,wheat tortilla,85.5,30,8,False,False,True,True
+Durum wheat semolina,Grains,durum wheat semolina,"White wheat flour bread, average",BAKERY PRODUCTS AND BREADS,white wheat flour bread average,85.5,75,11,False,False,True,True
+Lychee (canned syrup),Fruits,lychee canned syrup,"Tomato juice, canned, no sugar added",BEVERAGES,tomato juice canned no sugar added,85.5,38,4,False,False,True,True
+Kefir (regular),Dairy,kefir regular,"Ice cream, regular, average",DAIRY PRODUCTS AND ALTERNATIVES,ice cream regular average,85.5,62,8,False,False,True,True
+Dessert Banana (Green),Fruits,dessert banana green,"Banana cake, made without sugar",BAKERY PRODUCTS AND BREADS,banana cake made without sugar,85.5,55,12,False,False,True,True
+Dessert Banana (ripe),Fruits,dessert banana ripe,"Banana cake, made without sugar",BAKERY PRODUCTS AND BREADS,banana cake made without sugar,85.5,55,12,False,False,True,True
+Platano (raw),Fruits,platano raw,"Banana, raw, average",FRUITS,banana raw average,85.5,48,11,False,False,True,True
+"Grapes, green (raw)",Fruits,grapes green raw,Green peas,VEGETABLES,green peas,85.5,54,4,False,False,True,True
+Kefir low-fat,Dairy,kefir low fat,"Milk, full-fat, average",DAIRY PRODUCTS AND ALTERNATIVES,milk full fat average,85.5,31,4,False,False,True,True
+Matzo (white flour),Grains,matzo white flour,"White wheat flour bread, average",BAKERY PRODUCTS AND BREADS,white wheat flour bread average,85.5,75,11,False,False,True,True
+Goat milk,Dairy,goat milk,"Milk, full-fat, average",DAIRY PRODUCTS AND ALTERNATIVES,milk full fat average,85.5,31,4,False,False,True,True
+Spelled flour,Grains,spelled flour,"White wheat flour bread, average",BAKERY PRODUCTS AND BREADS,white wheat flour bread average,85.5,75,11,False,False,True,True
+Chestnut flour,Grains,chestnut flour,"White wheat flour bread, average",BAKERY PRODUCTS AND BREADS,white wheat flour bread average,85.5,75,11,False,False,True,True
+Corn flour,Grains,corn flour,"White wheat flour bread, average",BAKERY PRODUCTS AND BREADS,white wheat flour bread average,85.5,75,11,False,False,True,True
+"Oatmeal porridge (crushed), oatmeal dishes",Grains,oatmeal porridge crushed oatmeal dishes,"Oatmeal, average",BREAKFAST CEREALS AND RELATED PRODUCTS,oatmeal average,85.5,55,13,False,False,True,True
+Rice porridge with milk (with sugar),Grains,rice porridge with milk with sugar,"Brown rice, steamed",GRAINS,brown rice steamed,85.5,50,16,False,False,True,True
+"Sandwich bread, white",Baked products,sandwich bread white,"Coarse barley bread, 80% kernels",BAKERY PRODUCTS AND BREADS,coarse barley bread 80 kernels,85.5,34,7,False,False,True,True
+Banana pie,Baked products,banana pie,"Banana cake, made with sugar",BAKERY PRODUCTS AND BREADS,banana cake made with sugar,85.5,47,14,False,False,True,True
+Almond milk,Dairy,almond milk,"Milk, full-fat, average",DAIRY PRODUCTS AND ALTERNATIVES,milk full fat average,85.5,31,4,False,False,True,True
+Coconut Milk,Dairy,coconut milk,"Milk, full-fat, average",DAIRY PRODUCTS AND ALTERNATIVES,milk full fat average,85.5,31,4,False,False,True,True
+Bakery products (wheat),Baked products,bakery products wheat,Wheat tortilla,BAKERY PRODUCTS AND BREADS,wheat tortilla,85.5,30,8,False,False,True,True
+Natural milk,Dairy,natural milk,100% Whole Grain® bread (Natural Ovens),BAKERY PRODUCTS AND BREADS,100 whole grain bread natural ovens,85.5,51,7,False,False,True,True
+Rye bread,Baked products,rye bread,"Coarse barley bread, 80% kernels",BAKERY PRODUCTS AND BREADS,coarse barley bread 80 kernels,85.5,34,7,False,False,True,True
+Rice waffles,Baked products,rice waffles,"Waffles, Aunt Jemima®",BAKERY PRODUCTS AND BREADS,waffles aunt jemima,85.5,76,10,False,False,True,True
+Rice biscuits,Baked products,rice biscuits,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,85.5,72,29,False,False,True,True
+Peanut Butter (Sugar Free),Sweets,peanut butter sugar free,"Apple muffin, made w/rolled oats & sugar",BAKERY PRODUCTS AND BREADS,apple muffin made w rolled oats and sugar,85.5,44,13,False,False,True,True
+Pumpkin bread,Baked products,pumpkin bread,"Coarse barley bread, 80% kernels",BAKERY PRODUCTS AND BREADS,coarse barley bread 80 kernels,85.5,34,7,False,False,True,True
+Brewer’s yeast,Other,brewer s yeast,Parboiled Converted white rice (Uncle Ben's®),GRAINS,parboiled converted white rice uncle ben s,85.5,38,14,False,False,True,True
+Wholemeal bread,Baked products,wholemeal bread,"Coarse barley bread, 80% kernels",BAKERY PRODUCTS AND BREADS,coarse barley bread 80 kernels,85.5,34,7,False,False,True,True
+Oat flour,Grains,oat flour,"White wheat flour bread, average",BAKERY PRODUCTS AND BREADS,white wheat flour bread average,85.5,75,11,False,False,True,True
+"Bran (wheat, oat)",Grains,bran wheat oat,50% cracked wheat kernel bread,BAKERY PRODUCTS AND BREADS,50 cracked wheat kernel bread,85.5,58,12,False,False,True,True
+Fruit bread,Baked products,fruit bread,"Coarse barley bread, 80% kernels",BAKERY PRODUCTS AND BREADS,coarse barley bread 80 kernels,85.5,34,7,False,False,True,True
+Germinated bread,Baked products,germinated bread,"Coarse barley bread, 80% kernels",BAKERY PRODUCTS AND BREADS,coarse barley bread 80 kernels,85.5,34,7,False,False,True,True
+Milk bread,Baked products,milk bread,"Coarse barley bread, 80% kernels",BAKERY PRODUCTS AND BREADS,coarse barley bread 80 kernels,85.5,34,7,False,False,True,True
+Rice Bread,Baked products,rice bread,"Coarse barley bread, 80% kernels",BAKERY PRODUCTS AND BREADS,coarse barley bread 80 kernels,85.5,34,7,False,False,True,True
+Bran bread,Baked products,bran bread,"Coarse barley bread, 80% kernels",BAKERY PRODUCTS AND BREADS,coarse barley bread 80 kernels,85.5,34,7,False,False,True,True
+Soy yogurt (natural),Dairy,soy yogurt natural,100% Whole Grain® bread (Natural Ovens),BAKERY PRODUCTS AND BREADS,100 whole grain bread natural ovens,85.5,51,7,False,False,True,True
+Fruit yogurt,Dairy,fruit yogurt,"Reduced-fat yogurt with fruit, average",DAIRY PRODUCTS AND ALTERNATIVES,reduced fat yogurt with fruit average,85.5,33,11,False,False,True,True
+Fat-free yogurt,Dairy,fat free yogurt,"Reduced-fat yogurt with fruit, average",DAIRY PRODUCTS AND ALTERNATIVES,reduced fat yogurt with fruit average,85.5,33,11,False,False,True,True
+Kefir (1% fat),Dairy,kefir 1 fat,"Milk, full-fat, average",DAIRY PRODUCTS AND ALTERNATIVES,milk full fat average,85.5,31,4,False,False,True,True
+Baked potato,Vegetables,baked potato,"Potato chips, average",SNACK FOODS,potato chips average,85.5,56,12,False,False,True,True
+White cabbage,Vegetables,white cabbage,"Baguette, white, plain",BAKERY PRODUCTS AND BREADS,baguette white plain,85.5,95,14,False,False,True,True
+Fried potato,Vegetables,fried potato,"Potato chips, average",SNACK FOODS,potato chips average,85.5,56,12,False,False,True,True
+Mashed potatoes,Vegetables,mashed potatoes,"Instant mashed potato, average",VEGETABLES,instant mashed potato average,85.5,87,17,False,False,True,True
+"Muesli Bar, Gluten Free",Sweets,muesli bar gluten free,"Muesli, average",BREAKFAST CEREALS AND RELATED PRODUCTS,muesli average,85.5,56,10,False,False,True,True
+Oatmeal cookies,Baked products,oatmeal cookies,"Instant oatmeal, average",BREAKFAST CEREALS AND RELATED PRODUCTS,instant oatmeal average,85.5,79,21,False,False,True,True
+Multi Grain Cookies,Baked products,multi grain cookies,100% Whole Grain® bread (Natural Ovens),BAKERY PRODUCTS AND BREADS,100 whole grain bread natural ovens,85.5,51,7,False,False,True,True
+Bread (oatmeal),Baked products,bread oatmeal,"Coarse barley bread, 80% kernels",BAKERY PRODUCTS AND BREADS,coarse barley bread 80 kernels,85.5,34,7,False,False,True,True
+Fettuccine,Grains,fettuccine,Fettucini,PASTA and NOODLES,fettucini,84.21,32,15,False,False,False,True
+Chickens,Meat,chickens,Chicken nuggets,MISCELLANEOUS,chicken nuggets,84.0,46,7,False,False,False,True
+Lentil sprouts,Greens,lentil sprouts,Lentils,BEANS AND NUTS,lentils,83.08,28,5,False,False,False,True
+Lentil soup puree,Soups,lentil soup puree,Lentils,BEANS AND NUTS,lentils,83.08,28,5,False,False,False,True
+Lentil soup,Soups,lentil soup,Lentils,BEANS AND NUTS,lentils,83.08,28,5,False,False,False,True
+Bagels,Baked products,bagels,"Bagel, white, frozen",BAKERY PRODUCTS AND BREADS,bagel white frozen,81.82,72,25,False,False,False,True
+Cranberry Juice (unsweetened),Beverages,cranberry juice unsweetened,"Apple juice, unsweetened",BEVERAGES,apple juice unsweetened,80.75,41,12,False,False,False,True
+Tomatoes,Vegetables,tomatoes,Pizza (plain - parmesan & tomato sauce),MISCELLANEOUS,pizza plain parmesan and tomato sauce,78.75,80,22,False,False,False,False
+Soybeans,Greens,soybeans,"Soy beans, average",BEANS AND NUTS,soy beans average,78.75,15,1,False,False,False,False
+Leek,Greens,leek,"Ice cream, premium (Sara Lee®)",DAIRY PRODUCTS AND ALTERNATIVES,ice cream premium sara lee,77.14,38,3,False,False,False,False
+Veal,Meat,veal,Puffed wheat cereal,BREAKFAST CEREALS AND RELATED PRODUCTS,puffed wheat cereal,77.14,80,17,False,False,False,False
+Soybean,Greens,soybean,"Soy beans, average",BEANS AND NUTS,soy beans average,77.14,15,1,False,False,False,False
+Pine nuts,Nuts,pine nuts,Peanuts,BEANS AND NUTS,peanuts,75.0,13,1,False,False,False,False
+Sesame,Spices,sesame,"Brown rice, steamed",GRAINS,brown rice steamed,75.0,50,16,False,False,False,False
+Beef brains,Meat,beef brains,Raisins,FRUITS,raisins,75.0,64,28,False,False,False,False
+Apricots (canned in syrup),Fruits,apricots canned in syrup,"Peach, canned in light syrup",FRUITS,peach canned in light syrup,73.08,52,9,False,False,False,False
+Pineapple (canned in syrup),Fruits,pineapple canned in syrup,"Peach, canned in light syrup",FRUITS,peach canned in light syrup,73.08,52,9,False,False,False,False
+Donuts,Baked products,donuts,Grape-Nuts®,BREAKFAST CEREALS AND RELATED PRODUCTS,grape nuts,72.0,75,16,False,False,False,False
+Radish,Vegetables,radish,Raisin Bran®,BREAKFAST CEREALS AND RELATED PRODUCTS,raisin bran,72.0,61,12,False,False,False,False
+Acorns,Nuts,acorns,Corn tortilla,BAKERY PRODUCTS AND BREADS,corn tortilla,72.0,52,12,False,False,False,False
+Walnut,Nuts,walnut,"M & M's®, peanut",SNACK FOODS,m and m s peanut,72.0,33,6,False,False,False,False
+Quince (canned / jelly without sugar),Fruits,quince canned jelly without sugar,Quinoa,GRAINS,quinoa,72.0,53,13,False,False,False,False
+Straw,Baked products,straw,"Oranges, raw,  average",FRUITS,oranges raw average,72.0,45,5,False,False,False,False
+Walnuts,Nuts,walnuts,Peanuts,BEANS AND NUTS,peanuts,71.43,13,1,False,False,False,False
+Sports drinks,Beverages,sports drinks,"Fanta®, orange soft drink",BEVERAGES,fanta orange soft drink,70.43,68,23,False,False,False,False
+Blackberry (fresh berry),Fruits,blackberry fresh berry,Black beans,BEANS AND NUTS,black beans,70.0,30,7,False,False,False,False
+Flatbread,Baked products,flatbread,"Whole wheat bread, average",BAKERY PRODUCTS AND BREADS,whole wheat bread average,70.0,69,9,False,False,False,False
+Breadfruit,Fruits,breadfruit,Grapefruit,FRUITS,grapefruit,70.0,25,3,False,False,False,False
+Black olives,Vegetables,black olives,Black beans,BEANS AND NUTS,black beans,69.57,30,7,False,False,False,False
+Grains (sprouted),Grains,grains sprouted,Raisins,FRUITS,raisins,69.23,64,28,False,False,False,False
+Parsley,Greens,parsley,"Pearled barley, average",GRAINS,pearled barley average,69.23,25,11,False,False,False,False
+Jam,Sweets,jam,Graham crackers,COOKIES AND CRACKERS,graham crackers,68.4,74,13,False,False,False,False
+Capers,Vegetables,capers,"Grapes, black",FRUITS,grapes black,68.4,59,11,False,False,False,False
+Duck,Meat,duck,Quick cooking white basmati,GRAINS,quick cooking white basmati,67.5,63,26,False,False,False,False
+Linen,Grains,linen,"Chickpeas, canned in brine",BEANS AND NUTS,chickpeas canned in brine,67.5,42,9,False,False,False,False
+Yeast,Other,yeast,Cream of Wheat®,BREAKFAST CEREALS AND RELATED PRODUCTS,cream of wheat,67.5,66,17,False,False,False,False
+Pea soup,Greens,pea soup,"Pizza, Super Supreme (Pizza Hut®)",MISCELLANEOUS,pizza super supreme pizza hut,67.5,36,9,False,False,False,False
+Tahin,Other,tahin,"Sponge cake, plain",BAKERY PRODUCTS AND BREADS,sponge cake plain,67.5,46,17,False,False,False,False
+Pancakes,Baked products,pancakes,"Banana cake, made with sugar",BAKERY PRODUCTS AND BREADS,banana cake made with sugar,67.5,47,14,False,False,False,False
+Taro,Other,taro,"Fanta®, orange soft drink",BEVERAGES,fanta orange soft drink,67.5,68,23,False,False,False,False
+Carrot (fresh),Vegetables,carrot fresh,"Carrots, average",VEGETABLES,carrots average,66.67,39,2,False,False,False,False
+Cashew nuts,Nuts,cashew nuts,Grape-Nuts®,BREAKFAST CEREALS AND RELATED PRODUCTS,grape nuts,66.67,75,16,False,False,False,False
+Coconut,Nuts,coconut,Couscous,GRAINS,couscous,66.67,65,9,False,False,False,False
+Chicken (fried),Meat,chicken fried,Chicken nuggets,MISCELLANEOUS,chicken nuggets,66.5,46,7,False,False,False,False
+Urad bean (steamed),Greens,urad bean steamed,Baked beans,BEANS AND NUTS,baked beans,65.45,40,6,False,False,False,False
+Olives,Vegetables,olives,100% Whole Grain® bread (Natural Ovens),BAKERY PRODUCTS AND BREADS,100 whole grain bread natural ovens,65.45,51,7,False,False,False,False
+Oregano,Spices,oregano,"Orange juice, unsweetened, average",BEVERAGES,orange juice unsweetened average,65.45,50,12,False,False,False,False
+Chicory,Beverages,chicory,"Chickpeas, canned in brine",BEANS AND NUTS,chickpeas canned in brine,65.45,42,9,False,False,False,False
+Pumpkin,Vegetables,pumpkin,Pumpernickel bread,BAKERY PRODUCTS AND BREADS,pumpernickel bread,65.45,56,7,False,False,False,False
+Pomelo,Fruits,pomelo,Watermelon,FRUITS,watermelon,65.45,72,4,False,False,False,False
+Sorbet,Sweets,sorbet,Shortbread,COOKIES AND CRACKERS,shortbread,65.45,64,10,False,False,False,False
+Pork cutlets,Meat,pork cutlets,Lentils,BEANS AND NUTS,lentils,65.45,28,5,False,False,False,False
+Spaghetti (well cooked),Grains,spaghetti well cooked,"Spaghetti, whole-grain, boiled",PASTA and NOODLES,spaghetti whole grain boiled,65.31,42,17,False,False,False,False
+"Beans, fava (raw)",Greens,beans fava raw,"Navy beans, average",BEANS AND NUTS,navy beans average,65.31,39,12,False,False,False,False
+Buckwheat,Grains,buckwheat,Wheat tortilla,BAKERY PRODUCTS AND BREADS,wheat tortilla,64.29,30,8,False,False,False,False
+Coconut milk (raw),Oils and sauces,coconut milk raw,Couscous,GRAINS,couscous,64.29,65,9,False,False,False,False
+Vinegar,Spices,vinegar,"Pear, canned in pear juice",FRUITS,pear canned in pear juice,64.29,44,5,False,False,False,False
+Caraway,Spices,caraway,"Banana, raw, average",FRUITS,banana raw average,64.29,48,11,False,False,False,False
+Pineapple,Fruits,pineapple,"Apple muffin, made w/rolled oats & sugar",BAKERY PRODUCTS AND BREADS,apple muffin made w rolled oats and sugar,64.29,44,13,False,False,False,False
+Basil,Spices,basil,Quick cooking white basmati,GRAINS,quick cooking white basmati,64.12,63,26,False,False,False,False
+Soya milk ice cream,Dairy,soya milk ice cream,"Ice cream, premium (Sara Lee®)",DAIRY PRODUCTS AND ALTERNATIVES,ice cream premium sara lee,63.33,38,3,False,False,False,False
+"Grapes, red (raw)",Fruits,grapes red raw,"Grapes, black",FRUITS,grapes black,63.33,59,11,False,False,False,False
+Salted cucumbers,Vegetables,salted cucumbers,"Cashews, salted",BEANS AND NUTS,cashews salted,63.33,22,3,False,False,False,False
+Hazelnuts,Nuts,hazelnuts,Grape-Nuts®,BREAKFAST CEREALS AND RELATED PRODUCTS,grape nuts,63.16,75,16,False,False,False,False
+Bananas (Dried),Fruits,bananas dried,"Banana cake, made with sugar",BAKERY PRODUCTS AND BREADS,banana cake made with sugar,63.0,47,14,False,False,False,False
+Whole grain pasta made by al dente,Grains,whole grain pasta made by al dente,Green peas,VEGETABLES,green peas,63.0,54,4,False,False,False,False
+Dill (fresh),Greens,dill fresh,Vanilla cake w/ vanilla frosting (Betty Crocker),BAKERY PRODUCTS AND BREADS,vanilla cake w vanilla frosting betty crocker,63.0,42,24,False,False,False,False
+Red caviar,Seafood,red caviar,"White wheat flour bread, average",BAKERY PRODUCTS AND BREADS,white wheat flour bread average,63.0,75,11,False,False,False,False
+Chees Feta,Dairy,chees feta,Macaroni and Cheese (Kraft®),PASTA and NOODLES,macaroni and cheese kraft,63.0,64,33,False,False,False,False
+Kidneys (braised),Meat,kidneys braised,"Kidney beans, average",BEANS AND NUTS,kidney beans average,62.86,34,9,False,False,False,False
+Sorrel,Greens,sorrel,Shortbread,COOKIES AND CRACKERS,shortbread,62.5,64,10,False,False,False,False
+Tomatoes (dried),Vegetables,tomatoes dried,"Tomato juice, canned, no sugar added",BEVERAGES,tomato juice canned no sugar added,62.31,38,4,False,False,False,False
+Tomatoes (fresh),Vegetables,tomatoes fresh,"Tomato juice, canned, no sugar added",BEVERAGES,tomato juice canned no sugar added,62.18,38,4,False,False,False,False
+Mayonnaise (sweetened),Oils and sauces,mayonnaise sweetened,"Orange juice, unsweetened, average",BEVERAGES,orange juice unsweetened average,61.75,50,12,False,False,False,False
+"Tomato sauce (natural, sugar free)",Oils and sauces,tomato sauce natural sugar free,"Tomato juice, canned, no sugar added",BEVERAGES,tomato juice canned no sugar added,61.54,38,4,False,False,False,False
+"Cookies (whole grain flour, sugar free)",Baked products,cookies whole grain flour sugar free,Raisins,FRUITS,raisins,61.07,64,28,False,False,False,False
+"Macaroons, Coconut Flour",Grains,macaroons coconut flour,Couscous,GRAINS,couscous,61.07,65,9,False,False,False,False
+Dried Peaches,Fruits,dried peaches,Green peas,VEGETABLES,green peas,60.87,54,4,False,False,False,False
+Endive,Greens,endive,"Orange juice, unsweetened, average",BEVERAGES,orange juice unsweetened average,60.0,50,12,False,False,False,False
+Curd,Dairy,curd,Cream of Wheat®,BREAKFAST CEREALS AND RELATED PRODUCTS,cream of wheat,60.0,66,17,False,False,False,False
+Parsley (cooked),Greens,parsley cooked,Parsnips,VEGETABLES,parsnips,60.0,52,4,False,False,False,False
+Tempeh,Greens,tempeh,"Brown rice, steamed",GRAINS,brown rice steamed,60.0,50,16,False,False,False,False
+Orache,Greens,orache,50% cracked wheat kernel bread,BAKERY PRODUCTS AND BREADS,50 cracked wheat kernel bread,60.0,58,12,False,False,False,False
+Mango,Fruits,mango,"M & M's®, peanut",SNACK FOODS,m and m s peanut,60.0,33,6,False,False,False,False
+Mandarin,Fruits,mandarin,"Macaroni, average",PASTA and NOODLES,macaroni average,60.0,50,24,False,False,False,False
+Fennel,Greens,fennel,"Coarse barley bread, 80% kernels",BAKERY PRODUCTS AND BREADS,coarse barley bread 80 kernels,60.0,34,7,False,False,False,False
+Capellini (pasta),Grains,capellini pasta,Pizza (plain - parmesan & tomato sauce),MISCELLANEOUS,pizza plain parmesan and tomato sauce,60.0,80,22,False,False,False,False
+Spinach,Greens,spinach,"Peach, average",FRUITS,peach average,60.0,42,5,False,False,False,False
+Egg,Other,egg,Chicken nuggets,MISCELLANEOUS,chicken nuggets,60.0,46,7,False,False,False,False
+Chia Seeds (Dried),Grains,chia seeds dried,Chickpeas,BEANS AND NUTS,chickpeas,60.0,10,3,False,False,False,False
+Millet,Grains,millet,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,60.0,72,29,False,False,False,False
+Melon pear (pepino),Fruits,melon pear pepino,Quinoa,GRAINS,quinoa,60.0,53,13,False,False,False,False
+Eggplant,Vegetables,eggplant,"Sponge cake, plain",BAKERY PRODUCTS AND BREADS,sponge cake plain,60.0,46,17,False,False,False,False
+Beer,Beverages,beer,"Brown rice, steamed",GRAINS,brown rice steamed,60.0,50,16,False,False,False,False
+Dry cider,Beverages,dry cider,"Rye crisps, average",COOKIES AND CRACKERS,rye crisps average,60.0,64,11,False,False,False,False
+Olive oil,Oils and sauces,olive oil,"White rice, boiled, type non-specified",GRAINS,white rice boiled type non specified,60.0,72,29,False,False,False,False
+Butter,Oils and sauces,butter,"Baguette, white, plain",BAKERY PRODUCTS AND BREADS,baguette white plain,60.0,95,14,False,False,False,False
+Lupine,Spices,lupine,"Chickpeas, canned in brine",BEANS AND NUTS,chickpeas canned in brine,60.0,42,9,False,False,False,False
+Sesame seed,Spices,sesame seed,"Brown rice, steamed",GRAINS,brown rice steamed,60.0,50,16,False,False,False,False
+Hazelnut,Nuts,hazelnut,"M & M's®, peanut",SNACK FOODS,m and m s peanut,60.0,33,6,False,False,False,False
+Ginger,Spices,ginger,Vanilla cake w/ vanilla frosting (Betty Crocker),BAKERY PRODUCTS AND BREADS,vanilla cake w vanilla frosting betty crocker,60.0,42,24,False,False,False,False
+Chilli,Vegetables,chilli,Chickpeas,BEANS AND NUTS,chickpeas,60.0,10,3,False,False,False,False
+Chinese cabbage,Vegetables,chinese cabbage,Chickpeas,BEANS AND NUTS,chickpeas,60.0,10,3,False,False,False,False
+Sherbet,Sweets,sherbet,Sweet corn on the cob,GRAINS,sweet corn on the cob,60.0,48,14,False,False,False,False
+Sauerkraut,Vegetables,sauerkraut,Macaroni and Cheese (Kraft®),PASTA and NOODLES,macaroni and cheese kraft,60.0,64,33,False,False,False,False
+Chocolate,Sweets,chocolate,Coca Cola® (US formula),BEVERAGES,coca cola us formula,60.0,63,16,False,False,False,False
+Braised Cauliflower,Vegetables,braised cauliflower,Raisins,FRUITS,raisins,60.0,64,28,False,False,False,False
+Croissant,Baked products,croissant,"Rye crisps, average",COOKIES AND CRACKERS,rye crisps average,60.0,64,11,False,False,False,False
+Stevia,Sweets,stevia,Special K® (US formula),BREAKFAST CEREALS AND RELATED PRODUCTS,special k us formula,60.0,69,14,False,False,False,False
+Lean pork,Meat,lean pork,Cranberry juice cocktail (Ocean Spray®),BEVERAGES,cranberry juice cocktail ocean spray,60.0,68,24,False,False,False,False
+Rabbit,Meat,rabbit,Raisin Bran®,BREAKFAST CEREALS AND RELATED PRODUCTS,raisin bran,60.0,61,12,False,False,False,False
+Kiwi,Fruits,kiwi,"Kidney beans, average",BEANS AND NUTS,kidney beans average,60.0,34,9,False,False,False,False
+Cranberries (fresh),Fruits,cranberries fresh,Cranberry juice cocktail (Ocean Spray®),BEVERAGES,cranberry juice cocktail ocean spray,60.0,68,24,False,False,False,False
+Pasta,Grains,pasta,"Pita bread, white",BAKERY PRODUCTS AND BREADS,pita bread white,60.0,68,10,False,False,False,False
+Chinese noodles,Fast foods,chinese noodles,Chickpeas,BEANS AND NUTS,chickpeas,60.0,10,3,False,False,False,False
+Garlic,Spices,garlic,"Banana cake, made with sugar",BAKERY PRODUCTS AND BREADS,banana cake made with sugar,60.0,47,14,False,False,False,False
+Almond,Nuts,almond,Watermelon,FRUITS,watermelon,60.0,72,4,False,False,False,False
+Tacos,Other,tacos,Couscous,GRAINS,couscous,60.0,65,9,False,False,False,False
+Risotto,Grains,risotto,Baked russet potato,VEGETABLES,baked russet potato,60.0,111,33,False,False,False,False
+Roast duck,Meat,roast duck,Vanilla cake w/ vanilla frosting (Betty Crocker),BAKERY PRODUCTS AND BREADS,vanilla cake w vanilla frosting betty crocker,59.85,42,24,False,False,False,False
+Wholemeal Pasta,Grains,wholemeal pasta,"Whole wheat bread, average",BAKERY PRODUCTS AND BREADS,whole wheat bread average,59.48,69,9,False,False,False,False
+Apricot,Fruits,apricot,Grapefruit,FRUITS,grapefruit,58.82,25,3,False,False,False,False
+Zucchini,Vegetables,zucchini,Fettucini,PASTA and NOODLES,fettucini,58.82,32,15,False,False,False,False
+Brioche (bun),Baked products,brioche bun,Hamburger bun,BAKERY PRODUCTS AND BREADS,hamburger bun,58.33,61,9,False,False,False,False
+Cooked sausage,Meat,cooked sausage,"Coco Pops®, average",BREAKFAST CEREALS AND RELATED PRODUCTS,coco pops average,58.06,77,20,False,False,False,False
+"Celery (boiled, without salt)",Greens,celery boiled without salt,"Spaghetti, white, boiled, average",PASTA and NOODLES,spaghetti white boiled average,57.68,46,22,False,False,False,False
+Dried apricots,Fruits,dried apricots,"Dates, dried, average",FRUITS,dates dried average,57.58,42,18,False,False,False,False
+Surimi (minced fish in crab sticks),Seafood,surimi minced fish in crab sticks,Raisin Bran®,BREAKFAST CEREALS AND RELATED PRODUCTS,raisin bran,57.27,61,12,False,False,False,False
+Brussels sprouts,Vegetables,brussels sprouts,Baked russet potato,VEGETABLES,baked russet potato,57.14,111,33,False,False,False,False
+Horseradish,Spices,horseradish,Shortbread,COOKIES AND CRACKERS,shortbread,57.14,64,10,False,False,False,False
+Carrot (cooked),Vegetables,carrot cooked,"Carrots, average",VEGETABLES,carrots average,57.14,39,2,False,False,False,False
+"Turnip, turnip (fresh)",Vegetables,turnip turnip fresh,Parsnips,VEGETABLES,parsnips,57.0,52,4,False,False,False,False
+Pickled Cucumber,Vegetables,pickled cucumber,Couscous,GRAINS,couscous,57.0,65,9,False,False,False,False
+"Pepino, melon pear",Fruits,pepino melon pear,Quinoa,GRAINS,quinoa,57.0,53,13,False,False,False,False
+Beetroot,Greens,beetroot,Vanilla cake w/ vanilla frosting (Betty Crocker),BAKERY PRODUCTS AND BREADS,vanilla cake w vanilla frosting betty crocker,57.0,42,24,False,False,False,False
+Eggplant Caviar,Vegetables,eggplant caviar,Peanuts,BEANS AND NUTS,peanuts,57.0,13,1,False,False,False,False
+Omelette,Other,omelette,Sweet corn on the cob,GRAINS,sweet corn on the cob,57.0,48,14,False,False,False,False
+"Tangerines, tangerines, satsuma (fresh)",Fruits,tangerines tangerines satsuma fresh,Raisins,FRUITS,raisins,57.0,64,28,False,False,False,False
+Grilled pork,Meat,grilled pork,"Boiled white potato, average",VEGETABLES,boiled white potato average,57.0,82,21,False,False,False,False
+"Fish (salmon, tuna, etc.)",Seafood,fish salmon tuna etc,Quinoa,GRAINS,quinoa,57.0,53,13,False,False,False,False
+Artichoke,Vegetables,artichoke,Quick cooking white basmati,GRAINS,quick cooking white basmati,57.0,63,26,False,False,False,False
+Raspberries (fresh berries),Fruits,raspberries fresh berries,Grapefruit,FRUITS,grapefruit,56.84,25,3,False,False,False,False
+Kohlrabi,Vegetables,kohlrabi,100% Whole Grain® bread (Natural Ovens),BAKERY PRODUCTS AND BREADS,100 whole grain bread natural ovens,56.25,51,7,False,False,False,False
+Margarine,Oils and sauces,margarine,"Macaroni, average",PASTA and NOODLES,macaroni average,56.25,50,24,False,False,False,False
+Buckwheat porridge,Grains,buckwheat porridge,Wheat tortilla,BAKERY PRODUCTS AND BREADS,wheat tortilla,56.25,30,8,False,False,False,False
+Broccoli,Vegetables,broccoli,Coca Cola® (US formula),BEVERAGES,coca cola us formula,56.25,63,16,False,False,False,False
+Amaranth seeds (unprepared),Grains,amaranth seeds unprepared,"Yam, average",VEGETABLES,yam average,56.25,54,20,False,False,False,False
+Cookies (pastries),Baked products,cookies pastries,Parsnips,VEGETABLES,parsnips,56.25,52,4,False,False,False,False
+Fructose,Sweets,fructose,"Lucozade®, original (sparkling glucose drink)",BEVERAGES,lucozade original sparkling glucose drink,56.25,95,40,False,False,False,False
+Ratatouille,Vegetables,ratatouille,Wheat tortilla,BAKERY PRODUCTS AND BREADS,wheat tortilla,56.0,30,8,False,False,False,False
+Perlovka,Grains,perlovka,"Pearled barley, average",GRAINS,pearled barley average,55.38,25,11,False,False,False,False
+Avocado,Vegetables,avocado,"Macaroni, average",PASTA and NOODLES,macaroni average,55.38,50,24,False,False,False,False
+Lasagna,Grains,lasagna,"Banana cake, made with sugar",BAKERY PRODUCTS AND BREADS,banana cake made with sugar,55.38,47,14,False,False,False,False
+Chocolate (+ 70% cocoa),Sweets,chocolate 70 cocoa,Couscous,GRAINS,couscous,55.38,65,9,False,False,False,False
+Bamboo sprouts,Greens,bamboo sprouts,Peanuts,BEANS AND NUTS,peanuts,55.38,13,1,False,False,False,False
+"Persimmon, persimmon eastern (fresh)",Fruits,persimmon persimmon eastern fresh,Parsnips,VEGETABLES,parsnips,55.38,52,4,False,False,False,False
+Shallot,Greens,shallot,"Cashews, salted",BEANS AND NUTS,cashews salted,55.38,22,3,False,False,False,False
+Chocolate candy with sweeteners,Sweets,chocolate candy with sweeteners,Couscous,GRAINS,couscous,55.38,65,9,False,False,False,False
+Chestnut,Nuts,chestnut,"Cream of Wheat®, Instant",BREAKFAST CEREALS AND RELATED PRODUCTS,cream of wheat instant,55.38,74,22,False,False,False,False
+Asparagus,Greens,asparagus,"Spaghetti, white, boiled, average",PASTA and NOODLES,spaghetti white boiled average,55.38,46,22,False,False,False,False
+Sausages,Meat,sausages,Pizza (plain - parmesan & tomato sauce),MISCELLANEOUS,pizza plain parmesan and tomato sauce,55.38,80,22,False,False,False,False
+Buckwheat Pasta,Grains,buckwheat pasta,Wheat tortilla,BAKERY PRODUCTS AND BREADS,wheat tortilla,55.17,30,8,False,False,False,False
+Platano (cooked),Fruits,platano cooked,"Sponge cake, plain",BAKERY PRODUCTS AND BREADS,sponge cake plain,55.16,46,17,False,False,False,False
+Buckwheat noodles,Grains,buckwheat noodles,"Whole wheat kernels, average",GRAINS,whole wheat kernels average,54.96,45,15,False,False,False,False
+Rabbit (fried),Meat,rabbit fried,"Dates, dried, average",FRUITS,dates dried average,54.78,42,18,False,False,False,False
+Sea buckthorn,Fruits,sea buckthorn,Sweet corn on the cob,GRAINS,sweet corn on the cob,54.78,48,14,False,False,False,False
+French fries,Fast foods,french fries,Green peas,VEGETABLES,green peas,54.55,54,4,False,False,False,False
+"Ham, sliced, sausages",Meat,ham sliced sausages,"Muesli, average",BREAKFAST CEREALS AND RELATED PRODUCTS,muesli average,54.55,56,10,False,False,False,False
+Maltodextrin,Other,maltodextrin,Raisins,FRUITS,raisins,54.0,64,28,False,False,False,False
+Sorghum,Grains,sorghum,Hummus (chickpea salad dip),MISCELLANEOUS,hummus chickpea salad dip,54.0,6,0,False,False,False,False
+Cottage cheese pancakes,Dairy,cottage cheese pancakes,Soda crackers,COOKIES AND CRACKERS,soda crackers,54.0,74,12,False,False,False,False
+Cheddar,Dairy,cheddar,"Carrots, average",VEGETABLES,carrots average,54.0,39,2,False,False,False,False
+Pomegranate (fresh),Fruits,pomegranate fresh,Grapefruit,FRUITS,grapefruit,54.0,25,3,False,False,False,False
+Lettuce (fresh),Greens,lettuce fresh,Lentils,BEANS AND NUTS,lentils,54.0,28,5,False,False,False,False
+Gnocchi,Grains,gnocchi,"Chickpeas, canned in brine",BEANS AND NUTS,chickpeas canned in brine,54.0,42,9,False,False,False,False
+Udon noodles,Grains,udon noodles,Lentils,BEANS AND NUTS,lentils,54.0,28,5,False,False,False,False
+Sushi,Other,sushi,"Muesli, average",BREAKFAST CEREALS AND RELATED PRODUCTS,muesli average,54.0,56,10,False,False,False,False
+Fried pork,Meat,fried pork,Parboiled Converted white rice (Uncle Ben's®),GRAINS,parboiled converted white rice uncle ben s,54.0,38,14,False,False,False,False
+Goose,Meat,goose,"Coarse barley bread, 80% kernels",BAKERY PRODUCTS AND BREADS,coarse barley bread 80 kernels,54.0,34,7,False,False,False,False
+Pistachios,Nuts,pistachios,"Potato chips, average",SNACK FOODS,potato chips average,54.0,56,12,False,False,False,False
+Mayonnaise (homemade),Oils and sauces,mayonnaise homemade,Shortbread,COOKIES AND CRACKERS,shortbread,54.0,64,10,False,False,False,False
+"Sesame paste, tahini",Spices,sesame paste tahini,Green peas,VEGETABLES,green peas,54.0,54,4,False,False,False,False
+Almond oil,Oils and sauces,almond oil,"Peach, canned in light syrup",FRUITS,peach canned in light syrup,54.0,52,9,False,False,False,False
+Goji berries,Fruits,goji berries,"Chickpeas, canned in brine",BEANS AND NUTS,chickpeas canned in brine,54.0,42,9,False,False,False,False
+Dark Chocolate (with 85% Cocoa Content),Sweets,dark chocolate with 85 cocoa content,Lentils,BEANS AND NUTS,lentils,54.0,28,5,False,False,False,False
+Dill pickles,Vegetables,dill pickles,Lentils,BEANS AND NUTS,lentils,54.0,28,5,False,False,False,False
+"Rutabaga, fodder beets",Vegetables,rutabaga fodder beets,Lentils,BEANS AND NUTS,lentils,54.0,28,5,False,False,False,False
+Squash,Vegetables,squash,"Cashews, salted",BEANS AND NUTS,cashews salted,54.0,22,3,False,False,False,False
+Squash caviar,Vegetables,squash caviar,Quinoa,GRAINS,quinoa,54.0,53,13,False,False,False,False
+Egg powder,Other,egg powder,"Pear, canned in pear juice",FRUITS,pear canned in pear juice,53.44,44,5,False,False,False,False
+Red currant (fresh berry),Fruits,red currant fresh berry,Shortbread,COOKIES AND CRACKERS,shortbread,53.44,64,10,False,False,False,False
+Mung Bean Mung,Greens,mung bean mung,Parboiled Converted white rice (Uncle Ben's®),GRAINS,parboiled converted white rice uncle ben s,53.44,38,14,False,False,False,False
+Canned vegetables (factory),Vegetables,canned vegetables factory,"Macaroni, average",PASTA and NOODLES,macaroni average,53.33,50,24,False,False,False,False
+Palm pulp,Other,palm pulp,Pizza (plain - parmesan & tomato sauce),MISCELLANEOUS,pizza plain parmesan and tomato sauce,52.94,80,22,False,False,False,False
+"Acerola, Barbados Cherry (fresh)",Fruits,acerola barbados cherry fresh,Kaiser roll,BAKERY PRODUCTS AND BREADS,kaiser roll,52.94,73,12,False,False,False,False
+Tapioca (dried),Other,tapioca dried,"Dates, dried, average",FRUITS,dates dried average,52.78,42,18,False,False,False,False
+Spices (cinnamon),Spices,spices cinnamon,Chickpeas,BEANS AND NUTS,chickpeas,52.62,10,3,False,False,False,False
+Dark chocolate,Sweets,dark chocolate,Couscous,GRAINS,couscous,52.62,65,9,False,False,False,False
+Molasses,Sweets,molasses,"Cornflakes®, average",BREAKFAST CEREALS AND RELATED PRODUCTS,cornflakes average,52.62,81,20,False,False,False,False
+Dumplings,Other,dumplings,"Lucozade®, original (sparkling glucose drink)",BEVERAGES,lucozade original sparkling glucose drink,52.62,95,40,False,False,False,False
+Brussels sprouts (fresh),Vegetables,brussels sprouts fresh,Peanuts,BEANS AND NUTS,peanuts,52.62,13,1,False,False,False,False
+Celery (fresh),Greens,celery fresh,"Coarse barley bread, 80% kernels",BAKERY PRODUCTS AND BREADS,coarse barley bread 80 kernels,52.5,34,7,False,False,False,False
+Papaya (fresh),Fruits,papaya fresh,Pizza (plain - parmesan & tomato sauce),MISCELLANEOUS,pizza plain parmesan and tomato sauce,52.5,80,22,False,False,False,False
+"Cherry (sweet, fresh)",Fruits,cherry sweet fresh,"Orange juice, unsweetened, average",BEVERAGES,orange juice unsweetened average,52.25,50,12,False,False,False,False
+Soy vermicelli,Grains,soy vermicelli,"Honey, average",MISCELLANEOUS,honey average,51.85,61,12,False,False,False,False
+Balsamic vinegar,Spices,balsamic vinegar,Black beans,BEANS AND NUTS,black beans,51.85,30,7,False,False,False,False
+Roast beef liver,Meat,roast beef liver,"Oatmeal, average",BREAKFAST CEREALS AND RELATED PRODUCTS,oatmeal average,51.61,55,13,False,False,False,False
+"Tofu, bean curd",Greens,tofu bean curd,"Soy beans, average",BEANS AND NUTS,soy beans average,51.61,15,1,False,False,False,False
+"Foie gras, goose liver paste (canned)",Meat,foie gras goose liver paste canned,"Pear, canned in pear juice",FRUITS,pear canned in pear juice,51.53,44,5,False,False,False,False
+Ketchup,Spices,ketchup,"Potato chips, average",SNACK FOODS,potato chips average,51.43,56,12,False,False,False,False
+Buckwheat pancakes,Baked products,buckwheat pancakes,Chickpeas,BEANS AND NUTS,chickpeas,51.43,10,3,False,False,False,False
+Rye flour (medium grinding),Grains,rye flour medium grinding,Raisins,FRUITS,raisins,51.43,64,28,False,False,False,False
+Medlar japanese plum,Fruits,medlar japanese plum,Peanuts,BEANS AND NUTS,peanuts,51.43,13,1,False,False,False,False
+Strawberries (fresh berries),Fruits,strawberries fresh berries,Shortbread,COOKIES AND CRACKERS,shortbread,51.43,64,10,False,False,False,False
+Cherry plum,Fruits,cherry plum,Cranberry juice cocktail (Ocean Spray®),BEVERAGES,cranberry juice cocktail ocean spray,51.43,68,24,False,False,False,False
+Cinnamon,Spices,cinnamon,"Instant oatmeal, average",BREAKFAST CEREALS AND RELATED PRODUCTS,instant oatmeal average,51.43,79,21,False,False,False,False
+"Crustaceans (lobster, crab, spiny lobster)",Seafood,crustaceans lobster crab spiny lobster,Raisins,FRUITS,raisins,51.43,64,28,False,False,False,False
+Cucumber,Vegetables,cucumber,Pumpernickel bread,BAKERY PRODUCTS AND BREADS,pumpernickel bread,51.43,56,7,False,False,False,False
+Rhubarb,Vegetables,rhubarb,"Banana cake, made with sugar",BAKERY PRODUCTS AND BREADS,banana cake made with sugar,51.43,47,14,False,False,False,False
+Carob (carob powder),Spices,carob carob powder,"Coco Pops®, average",BREAKFAST CEREALS AND RELATED PRODUCTS,coco pops average,51.43,77,20,False,False,False,False
+Plums (fresh),Fruits,plums fresh,Pumpernickel bread,BAKERY PRODUCTS AND BREADS,pumpernickel bread,51.3,56,7,False,False,False,False
+Cornmeal porridge (mamalyga),Grains,cornmeal porridge mamalyga,Corn tortilla,BAKERY PRODUCTS AND BREADS,corn tortilla,51.28,52,12,False,False,False,False
+"Salad (“iceberg”, leaf, arugula, etc.)",Greens,salad iceberg leaf arugula etc,"Ice cream, regular, average",DAIRY PRODUCTS AND ALTERNATIVES,ice cream regular average,50.91,62,8,False,False,False,False
+"Sushi, salmon",Other,sushi salmon,Special K® (US formula),BREAKFAST CEREALS AND RELATED PRODUCTS,special k us formula,50.29,69,14,False,False,False,False
+Onion (fresh),Greens,onion fresh,"Chickpeas, canned in brine",BEANS AND NUTS,chickpeas canned in brine,50.29,42,9,False,False,False,False
+Poppy seed,Spices,poppy seed,"Sweet potato, average",VEGETABLES,sweet potato average,50.29,70,22,False,False,False,False
+Physalis,Fruits,physalis,Parsnips,VEGETABLES,parsnips,50.0,52,4,False,False,False,False
+Fig (fresh),Fruits,fig fresh,Vanilla cake w/ vanilla frosting (Betty Crocker),BAKERY PRODUCTS AND BREADS,vanilla cake w vanilla frosting betty crocker,50.0,42,24,False,False,False,False
+Jerusalem artichoke (fresh),Vegetables,jerusalem artichoke fresh,Graham crackers,COOKIES AND CRACKERS,graham crackers,50.0,74,13,False,False,False,False
+"Butter cookies (flour, butter, sugar)",Baked products,butter cookies flour butter sugar,"White wheat flour bread, average",BAKERY PRODUCTS AND BREADS,white wheat flour bread average,50.0,75,11,False,False,False,False
+Millet porridge,Grains,millet porridge,"Milk, full-fat, average",DAIRY PRODUCTS AND ALTERNATIVES,milk full fat average,50.0,31,4,False,False,False,False
+Blueberry,Fruits,blueberry,"Coarse barley bread, 80% kernels",BAKERY PRODUCTS AND BREADS,coarse barley bread 80 kernels,50.0,34,7,False,False,False,False
+Cloudberry (fresh berries),Fruits,cloudberry fresh berries,"Wonder® bread, average",BAKERY PRODUCTS AND BREADS,wonder bread average,50.0,73,10,False,False,False,False
+"Beef (steak, etc.)",Meat,beef steak etc,"Brown rice, steamed",GRAINS,brown rice steamed,50.0,50,16,False,False,False,False
+Dijon mustard,Spices,dijon mustard,"Instant oatmeal, average",BREAKFAST CEREALS AND RELATED PRODUCTS,instant oatmeal average,50.0,79,21,False,False,False,False
+Scorzonera (Kozelec),Vegetables,scorzonera kozelec,Couscous,GRAINS,couscous,49.09,65,9,False,False,False,False
+Cauliflower,Vegetables,cauliflower,Coca Cola® (US formula),BEVERAGES,coca cola us formula,49.09,63,16,False,False,False,False
+Blueberries,Fruits,blueberries,"Coarse barley bread, 80% kernels",BAKERY PRODUCTS AND BREADS,coarse barley bread 80 kernels,49.09,34,7,False,False,False,False
+Seeds (pumpkin),Grains,seeds pumpkin,"Spaghetti, white, boiled 20 min",PASTA and NOODLES,spaghetti white boiled 20 min,49.09,58,26,False,False,False,False
+"Chayote (Mexican cucumber), mashed from it",Vegetables,chayote mexican cucumber mashed from it,Kaiser roll,BAKERY PRODUCTS AND BREADS,kaiser roll,49.09,73,12,False,False,False,False
+Biscuit,Baked products,biscuit,"Instant oatmeal, average",BREAKFAST CEREALS AND RELATED PRODUCTS,instant oatmeal average,49.09,79,21,False,False,False,False
+Biscotti (dry cookies),Baked products,biscotti dry cookies,Vanilla cake w/ vanilla frosting (Betty Crocker),BAKERY PRODUCTS AND BREADS,vanilla cake w vanilla frosting betty crocker,49.09,42,24,False,False,False,False
+Flaxseed,Spices,flaxseed,"Ice cream, premium (Sara Lee®)",DAIRY PRODUCTS AND ALTERNATIVES,ice cream premium sara lee,49.09,38,3,False,False,False,False
+"Cassava (bitter, sweet)",Spices,cassava bitter sweet,Raisins,FRUITS,raisins,49.09,64,28,False,False,False,False
+Tagliatelle (well cooked),Grains,tagliatelle well cooked,"Bagel, white, frozen",BAKERY PRODUCTS AND BREADS,bagel white frozen,48.78,72,25,False,False,False,False
+Sunflower (seeds),Grains,sunflower seeds,"Brown rice, steamed",GRAINS,brown rice steamed,48.48,50,16,False,False,False,False
+Mutton (Lamb),Meat,mutton lamb,Coca Cola® (US formula),BEVERAGES,coca cola us formula,48.0,63,16,False,False,False,False
+Lotus (root powder),Spices,lotus root powder,Kaiser roll,BAKERY PRODUCTS AND BREADS,kaiser roll,47.5,73,12,False,False,False,False
+"Pomelo, sheddock (fresh)",Fruits,pomelo sheddock fresh,Black beans,BEANS AND NUTS,black beans,47.37,30,7,False,False,False,False
+Beef Stroganoff,Meat,beef stroganoff,Baked russet potato,VEGETABLES,baked russet potato,47.06,111,33,False,False,False,False
+Beetroot (fresh),Vegetables,beetroot fresh,"Sweet potato, average",VEGETABLES,sweet potato average,47.06,70,22,False,False,False,False
+Mushrooms,Mushrooms,mushrooms,Couscous,GRAINS,couscous,47.06,65,9,False,False,False,False
+Vegetable soup,Soups,vegetable soup,"Peach, canned in light syrup",FRUITS,peach canned in light syrup,46.96,52,9,False,False,False,False
+Hemp seed (peeled),Spices,hemp seed peeled,"Cashews, salted",BEANS AND NUTS,cashews salted,46.67,22,3,False,False,False,False
+Turkey,Meat,turkey,Hamburger bun,BAKERY PRODUCTS AND BREADS,hamburger bun,46.64,61,9,False,False,False,False
+Mushrooms (cooked),Mushrooms,mushrooms cooked,Couscous,GRAINS,couscous,46.64,65,9,False,False,False,False
+"Seafood (oysters, shrimp, mussels, etc.)",Seafood,seafood oysters shrimp mussels etc,Soda crackers,COOKIES AND CRACKERS,soda crackers,46.04,74,12,False,False,False,False
+Cauliflower (fresh),Vegetables,cauliflower fresh,"Bagel, white, frozen",BAKERY PRODUCTS AND BREADS,bagel white frozen,45.71,72,25,False,False,False,False
+Broccoli (cooked),Vegetables,broccoli cooked,Couscous,GRAINS,couscous,45.0,65,9,False,False,False,False
+Yellow gooseberry,Fruits,yellow gooseberry,Couscous,GRAINS,couscous,42.75,65,9,False,False,False,False

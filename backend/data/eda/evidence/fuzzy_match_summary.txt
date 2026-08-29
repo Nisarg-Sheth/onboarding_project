@@ -1,0 +1,21 @@
+FUZZY CROSS-DATASET MATCHING SUMMARY
+============================================================
+
+Total Glucofy unique foods: 578
+Existing normalised matches: 11
+Foods entering fuzzy matching: 567
+GI reference unique foods: 112
+
+FUZZY THRESHOLD RESULTS
+Threshold >= 95: 6 fuzzy candidates | 1.06% of unmatched foods | 2.94% overall candidate coverage
+Threshold >= 90: 60 fuzzy candidates | 10.58% of unmatched foods | 12.28% overall candidate coverage
+Threshold >= 85: 307 fuzzy candidates | 54.14% of unmatched foods | 55.02% overall candidate coverage
+Threshold >= 80: 314 fuzzy candidates | 55.38% of unmatched foods | 56.23% overall candidate coverage
+
+SIMILARITY SCORE DISTRIBUTION
+Score 95-100: 6
+Score 90-95: 54
+Score 85-90: 247
+Score 80-85: 7
+Score 70-80: 21
+Score 0-70: 232

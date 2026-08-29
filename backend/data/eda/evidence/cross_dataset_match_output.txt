@@ -1,0 +1,59 @@
+======================================================================
+CROSS-DATASET FOOD MATCHING
+======================================================================
+
+GLUCOFY DATASET
+Rows: 586
+Columns: 11
+
+GI REFERENCE DATASET
+Rows: 112
+Columns: 5
+
+======================================================================
+UNIQUE FOOD COVERAGE
+======================================================================
+Glucofy unique raw names: 578
+GI reference unique raw names: 112
+Glucofy unique normalised names: 578
+GI reference unique normalised names: 112
+
+======================================================================
+MATCHING RESULTS
+======================================================================
+Exact raw-name matches: 10
+Exact raw-name match rate: 1.73%
+Normalised-name matches: 11
+Normalised-name match rate: 1.90%
+Additional matches obtained through normalisation: 1
+Unmatched Glucofy foods after normalisation: 567
+Unmatched rate after normalisation: 98.10%
+
+======================================================================
+SAMPLE MATCHES
+======================================================================
+         raw_name_glucofy    raw_name_gi_reference   gi  gload
+               Green peas               Green peas 54.0    4.0
+                Chickpeas                Chickpeas 10.0    3.0
+                 Couscous                 Couscous 65.0    9.0
+               Watermelon               Watermelon 72.0    4.0
+            Grapes, black            Grapes, black 59.0   11.0
+               Grapefruit               Grapefruit 25.0    3.0
+                  Raisins                  Raisins 64.0   28.0
+Apple Juice (unsweetened) Apple juice, unsweetened 41.0   12.0
+            Hamburger bun            Hamburger bun 61.0    9.0
+               Shortbread               Shortbread 64.0   10.0
+       Pumpernickel Bread       Pumpernickel bread 56.0    7.0
+
+======================================================================
+SUMMARY
+======================================================================
+Glucofy foods analysed: 578
+GI reference foods: 112
+Exact match coverage: 1.73%
+Normalised match coverage: 1.90%
+Unmatched coverage: 98.10%
+
+Files created:
+- cross_dataset_match_results.csv
+- cross_dataset_unmatched_foods.csv
