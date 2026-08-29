@@ -1774,3 +1774,111 @@ Contains threshold coverage statistics and similarity-score distribution.
 The reproducible analysis logic is implemented in:
 
 `backend/data/eda/fuzzy_dataset_match.py`
+## 31. First-Pass Manual Review of Fuzzy Candidates
+
+A first-pass semantic review was conducted for all 60 fuzzy-match candidates with similarity scores of 90 or above.
+
+Each candidate was classified as:
+
+- `correct_match`
+- `possible_match`
+- `incorrect_match`
+
+This review is intended as an initial semantic quality check rather than final team validation.
+
+### 31.1 Review Results
+
+| Review Label | Count | Percentage |
+|---|---:|---:|
+| Correct match | 12 | 20.0% |
+| Possible match | 30 | 50.0% |
+| Incorrect match | 18 | 30.0% |
+| Total | 60 | 100.0% |
+
+Using only confirmed `correct_match` records:
+
+**Strict precision @90 = 12 / 60 = 20.0%**
+
+If both `correct_match` and `possible_match` are retained as candidates requiring further verification:
+
+**Candidate acceptability @90 = 42 / 60 = 70.0%**
+
+### 31.2 Results for Similarity >=95
+
+Six candidates had similarity scores of 95 or above.
+
+| Review Label | Count |
+|---|---:|
+| Correct match | 2 |
+| Possible match | 3 |
+| Incorrect match | 1 |
+
+Therefore:
+
+**Strict precision @95 = 2 / 6 = 33.3%**
+
+**Candidate acceptability @95 = 5 / 6 = 83.3%**
+
+The small number of >=95 records means this result should not be interpreted as a stable estimate of production matching accuracy.
+
+### 31.3 Key Finding
+
+The manual review confirms that string similarity alone is not sufficient for automatic GI assignment.
+
+Even among candidates with similarity scores between 90 and 95, semantic mismatches occur.
+
+Examples include:
+
+- `Hamburger` → `Hamburger bun`
+- `Pineapple Juice (unsweetened)` → `Apple juice, unsweetened`
+- `Banana` → `Banana cake, made with sugar`
+- `Cream` → `Cream of Wheat`
+- `Glucose` → `Lucozade`
+- `Sugar` → `Banana cake, made with sugar`
+
+These cases demonstrate that high lexical similarity does not guarantee food identity.
+
+### 31.4 Data-Management Implication
+
+The current evidence supports using fuzzy matching only for candidate generation.
+
+The proposed matching policy is:
+
+Exact / normalised match
+→ potentially high-confidence match
+
+Unmatched record
+→ fuzzy candidate generation
+→ similarity score
+→ semantic / attribute verification
+→ GI assignment only if sufficiently reliable
+
+The verification stage should use additional attributes where available, including:
+
+- food category
+- preparation state
+- brand/manufacturer
+- barcode/GTIN
+- ingredient information
+- portion or serving information
+
+### 31.5 Current Recommendation
+
+Based on the current experiment:
+
+1. Do not automatically assign GI from a fuzzy food-name match.
+2. Do not select a production threshold based on similarity score alone.
+3. Use fuzzy matching to generate candidate records for additional verification.
+4. Preserve the matching method and confidence in the backend schema.
+5. Return GI as unavailable where no sufficiently reliable match exists.
+6. Obtain team review before treating the first-pass semantic labels as final validation.
+
+The current recommended architecture remains:
+
+Nutrition record
+→ standardised food identity
+→ exact/normalised lookup
+→ optional fuzzy candidate generation
+→ attribute verification
+→ verified GI enrichment
+→ GL calculation
